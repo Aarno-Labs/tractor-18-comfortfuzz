@@ -1,0 +1,13 @@
+# What the pipeline builds.  Paths are relative to src/.
+name = "libcsv"
+# Public headers; "h:LO-HI" limits the public declarations to those lines.
+# The whole header is public: the library is in its own source file.
+headers = ["csv.h"]
+# Library .c files to compile; a header-only library has none.
+sources = ["libcsv.c"]
+# Extra include directories.
+include = []
+cflags = ""
+libs = ""
+# Seconds one run of the harness may take.
+timeout = 7

@@ -1,0 +1,115 @@
+*.py[cod]
+
+*.bak
+
+# C extensions
+*.so
+
+# Packages
+*.egg
+*.egg-info
+dist
+build
+eggs
+parts
+bin
+var
+sdist
+develop-eggs
+.installed.cfg
+lib
+lib64
+
+# Installer logs
+pip-log.txt
+
+# Unit test / coverage reports
+.coverage
+.tox
+nosetests.xml
+
+# Translations
+*.mo
+
+# Mr Developer
+.mr.developer.cfg
+.project
+.pydevproject
+
+# vim swap files
+*.swp
+*.swo
+
+# emacs swap files
+*~
+\#*\#
+
+# vscode
+.vscode
+.ionide
+
+# virtual env
+comfort-env/
+
+# log folders
+logs/
+
+# huh
+config.cache
+
+# build/install stuff
+dependencies/keystone/
+# in case z3 is built from source (e.g. on arm)
+dependencies/z3/
+
+# mypy stuff
+.mypy_cache/
+
+# e2e test artifacts
+tests/e2e/artifacts/
+
+# extra python environment
+.env
+
+# go
+go
+
+# gdb
+.gdb_history
+
+# inject pipeline
+inject_pipeline_data
+inject_pipeline_logs
+
+# analysis scratch
+*.profraw
+*.profdata
+*.ll
+replication-logs/
+experiments/coverage/branch_position/*.json
+experiments/coverage/branch_position/ex
+experiments/coverage/branch_position/.*
+comfort-env/
+.#*
+
+# local environment and editor state
+comfort-env
+*.code-workspace
+
+# DIODE audit run outputs (pools, logs; ~200 MB)
+diode_audit_2026-09-22/store_*/
+diode_audit_2026-09-22/arg_*/
+
+# experiment-specific run data and scripts, kept out of the repo
+# 2026-11-09: the drivers (run_param, llm_harness, fresh_chain, ...) are versioned; the data files stay out
+variant/*
+!variant/*.py
+!variant/*.sh
+!variant/*.md
+diode_hybrid_2026-09-29/
+diode_audit_2026-09-22/phi_lil/
+diode_audit_2026-09-22/run_*_driver.sh
+diode_matrix_expansion_*.csv
+experiments/coverage/branch_position/baseline.url_calcs.txt
+onboarding/incremental_loop/cache/
+/work/

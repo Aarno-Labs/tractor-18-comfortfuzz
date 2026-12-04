@@ -1,0 +1,872 @@
+{
+ "app": "tractor-libcsv_flipper_test",
+ "variant": "s1",
+ "covered_phase3": 265,
+ "total": 354,
+ "sessions": [
+  {
+   "n": 1,
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "directions": 70,
+   "cost_usd": 0.689693,
+   "wall_secs": 108.1,
+   "turns": 11,
+   "is_error": false,
+   "reply": "I settled all 70 directions in account.json. None of them could be reached, so seeds/ is empty: 36 are null checks, 24 are dead, 2 are internal_only and 8 are special. A replay that exercises every parser state left all of them untaken, as expected.\n\n- **null_check (36):** these only test `cb1`/`cb2`, the parser pointer `p`, the data pointer `s` or `free_func` for NULL. The harness never passes NU",
+   "results": {
+    "impossible:dead": 24,
+    "impossible:null_check": 36,
+    "special": 8,
+    "impossible:internal_only": 2
+   },
+   "date": "2026-12-01 17:25"
+  },
+  {
+   "n": 2,
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "directions": 19,
+   "cost_usd": 0.785839,
+   "wall_secs": 134.9,
+   "turns": 21,
+   "is_error": false,
+   "reply": "All 19 directions have an answer in `account.json`, but none got a seed. 14 are `null_check`, 3 are `infeasible`, 1 is `api_gap` and 1 is `special`. One stray file is left in `seeds/` (`seeds/blk0_parse`); it takes no listed direction and you should delete it. Removing it needed your approval.\n\n- **`infeasible` (`csv_write2` lines 502, 506 and 513):** these need the character count to reach SIZE_M",
+   "results": {
+    "impossible:null_check": 14,
+    "special": 1,
+    "impossible:infeasible": 3,
+    "api_gap": 1
+   },
+   "date": "2026-12-01 17:28"
+  }
+ ],
+ "diode_runs": [
+  {
+   "out": "$COMFORT_FUZZ_WORK/arms_param/s1/tractor-libcsv_flipper_test/phase4_diode/2026-12-01_172245",
+   "mode": "first",
+   "rc": 0,
+   "timed_out": false,
+   "wall_secs": 40.6,
+   "trace_secs": 10,
+   "plan_secs": 10,
+   "solve_secs": 20,
+   "seeds": 212,
+   "generated": 21,
+   "directions": 89,
+   "results": {
+    "refuted (a generated input takes the direction)": 0,
+    "not tried, condition not on input": 49,
+    "not tried, no seed reaches the branch": 4,
+    "not tried, no DFSan id": 17,
+    "tried, not reached": 19
+   },
+   "refuted": [],
+   "date": "2026-12-01 17:23"
+  }
+ ],
+ "rows": {
+  "libcsv.c|51|8|1|F|csv_parse": {
+   "status": "impossible",
+   "class": "dead",
+   "line": "libcsv.c:60",
+   "why": "SUBMIT_FIELD/SUBMIT_ROW zero `quoted` whenever pstate becomes ROW_NOT_BEGUN/FIELD_NOT_BEGUN, and quoted=1 is only set together with pstate=FIELD_BEGUN (line 380), so quoted is always 0 at the not-begun submit sites (lines 366, 376).",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "libcsv.c|51|8|2|F|csv_parse": {
+   "status": "impossible",
+   "class": "dead",
+   "line": "libcsv.c:60",
+   "why": "SUBMIT_FIELD/SUBMIT_ROW zero `quoted` whenever pstate becomes ROW_NOT_BEGUN/FIELD_NOT_BEGUN, and quoted=1 is only set together with pstate=FIELD_BEGUN (line 380), so quoted is always 0 at the not-begun submit sites (lines 366, 376).",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "libcsv.c|51|8|3|F|csv_parse": {
+   "status": "impossible",
+   "class": "dead",
+   "line": "libcsv.c:403",
+   "why": "This SUBMIT_FIELD (line 406) is the else-branch of `if (quoted)`, so quoted is always 0 here.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "libcsv.c|51|8|4|F|csv_parse": {
+   "status": "impossible",
+   "class": "dead",
+   "line": "libcsv.c:409",
+   "why": "This SUBMIT_FIELD (line 410) is inside `if (!quoted)`, so quoted is always 0 here.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "libcsv.c|51|8|5|T|csv_parse": {
+   "status": "impossible",
+   "class": "dead",
+   "line": "libcsv.c:389",
+   "why": "FIELD_MIGHT_HAVE_ENDED is only entered at line 391 under `if (quoted)`, and quoted is not changed until the field is submitted, so quoted is always 1 at the submit sites 427/430.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "libcsv.c|51|8|6|T|csv_parse": {
+   "status": "impossible",
+   "class": "dead",
+   "line": "libcsv.c:389",
+   "why": "FIELD_MIGHT_HAVE_ENDED is only entered at line 391 under `if (quoted)`, and quoted is not changed until the field is submitted, so quoted is always 1 at the submit sites 427/430.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "libcsv.c|55|8|0|F|csv_fini": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:55",
+   "why": "cb1/cb2 are function-pointer callbacks; the macro only tests them for NULL and the harness always passes a real callback.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "libcsv.c|55|8|1|F|csv_parse": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:55",
+   "why": "cb1/cb2 are function-pointer callbacks; the macro only tests them for NULL and the harness always passes a real callback.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "libcsv.c|55|8|2|F|csv_parse": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:55",
+   "why": "cb1/cb2 are function-pointer callbacks; the macro only tests them for NULL and the harness always passes a real callback.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "libcsv.c|55|8|3|F|csv_parse": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:55",
+   "why": "cb1/cb2 are function-pointer callbacks; the macro only tests them for NULL and the harness always passes a real callback.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "libcsv.c|55|8|4|F|csv_parse": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:55",
+   "why": "cb1/cb2 are function-pointer callbacks; the macro only tests them for NULL and the harness always passes a real callback.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "libcsv.c|55|8|5|F|csv_parse": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:55",
+   "why": "cb1/cb2 are function-pointer callbacks; the macro only tests them for NULL and the harness always passes a real callback.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "libcsv.c|55|8|6|F|csv_parse": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:55",
+   "why": "cb1/cb2 are function-pointer callbacks; the macro only tests them for NULL and the harness always passes a real callback.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "libcsv.c|55|51|1|F|csv_parse": {
+   "status": "impossible",
+   "class": "dead",
+   "line": "libcsv.c:60",
+   "why": "SUBMIT_FIELD/SUBMIT_ROW zero `quoted` whenever pstate becomes ROW_NOT_BEGUN/FIELD_NOT_BEGUN, and quoted=1 is only set together with pstate=FIELD_BEGUN (line 380), so quoted is always 0 at the not-begun submit sites (lines 366, 376).",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "libcsv.c|55|51|2|F|csv_parse": {
+   "status": "impossible",
+   "class": "dead",
+   "line": "libcsv.c:60",
+   "why": "SUBMIT_FIELD/SUBMIT_ROW zero `quoted` whenever pstate becomes ROW_NOT_BEGUN/FIELD_NOT_BEGUN, and quoted=1 is only set together with pstate=FIELD_BEGUN (line 380), so quoted is always 0 at the not-begun submit sites (lines 366, 376).",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "libcsv.c|55|51|3|F|csv_parse": {
+   "status": "impossible",
+   "class": "dead",
+   "line": "libcsv.c:403",
+   "why": "This SUBMIT_FIELD (line 406) is the else-branch of `if (quoted)`, so quoted is always 0 here.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "libcsv.c|55|51|4|F|csv_parse": {
+   "status": "impossible",
+   "class": "dead",
+   "line": "libcsv.c:409",
+   "why": "This SUBMIT_FIELD (line 410) is inside `if (!quoted)`, so quoted is always 0 here.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "libcsv.c|55|51|5|T|csv_parse": {
+   "status": "impossible",
+   "class": "dead",
+   "line": "libcsv.c:389",
+   "why": "FIELD_MIGHT_HAVE_ENDED is only entered at line 391 under `if (quoted)`, and quoted is not changed until the field is submitted, so quoted is always 1 at the submit sites 427/430.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "libcsv.c|55|51|6|T|csv_parse": {
+   "status": "impossible",
+   "class": "dead",
+   "line": "libcsv.c:389",
+   "why": "FIELD_MIGHT_HAVE_ENDED is only entered at line 391 under `if (quoted)`, and quoted is not changed until the field is submitted, so quoted is always 1 at the submit sites 427/430.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "libcsv.c|55|62|1|F|csv_parse": {
+   "status": "impossible",
+   "class": "dead",
+   "line": "libcsv.c:60",
+   "why": "In ROW_NOT_BEGUN/FIELD_NOT_BEGUN no character is ever stored (spaces/terms `continue`, anything else moves to FIELD_BEGUN), and entering those states resets entry_pos=spaces=0, so entry_pos is always 0 at sites 366/376.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "libcsv.c|55|62|2|F|csv_parse": {
+   "status": "impossible",
+   "class": "dead",
+   "line": "libcsv.c:60",
+   "why": "In ROW_NOT_BEGUN/FIELD_NOT_BEGUN no character is ever stored (spaces/terms `continue`, anything else moves to FIELD_BEGUN), and entering those states resets entry_pos=spaces=0, so entry_pos is always 0 at sites 366/376.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "libcsv.c|55|62|3|T|csv_parse": {
+   "status": "impossible",
+   "class": "dead",
+   "line": "libcsv.c:384",
+   "why": "An unquoted field always starts by storing one non-space char with spaces==0 (line 384); afterwards spaces++ only accompanies a stored char and other chars reset spaces, so spaces <= entry_pos-1 and entry_pos-spaces >= 1 at the unquoted submits 406/410.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "libcsv.c|55|62|4|T|csv_parse": {
+   "status": "impossible",
+   "class": "dead",
+   "line": "libcsv.c:384",
+   "why": "An unquoted field always starts by storing one non-space char with spaces==0 (line 384); afterwards spaces++ only accompanies a stored char and other chars reset spaces, so spaces <= entry_pos-1 and entry_pos-spaces >= 1 at the unquoted submits 406/410.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "libcsv.c|55|62|5|F|csv_parse": {
+   "status": "impossible",
+   "class": "dead",
+   "line": "libcsv.c:389",
+   "why": "quoted is always 1 in FIELD_MIGHT_HAVE_ENDED (entered only under `if (quoted)`), so `!quoted` short-circuits and `entry_pos == 0` is never evaluated at submits 427/430.",
+   "seed": "",
+   "diode": "not tried: no seed with a coverage profile reaches the branch",
+   "answered": 1
+  },
+  "libcsv.c|55|62|5|T|csv_parse": {
+   "status": "impossible",
+   "class": "dead",
+   "line": "libcsv.c:389",
+   "why": "quoted is always 1 in FIELD_MIGHT_HAVE_ENDED (entered only under `if (quoted)`), so `!quoted` short-circuits and `entry_pos == 0` is never evaluated at submits 427/430.",
+   "seed": "",
+   "diode": "not tried: no seed with a coverage profile reaches the branch",
+   "answered": 1
+  },
+  "libcsv.c|55|62|6|F|csv_parse": {
+   "status": "impossible",
+   "class": "dead",
+   "line": "libcsv.c:389",
+   "why": "quoted is always 1 in FIELD_MIGHT_HAVE_ENDED (entered only under `if (quoted)`), so `!quoted` short-circuits and `entry_pos == 0` is never evaluated at submits 427/430.",
+   "seed": "",
+   "diode": "not tried: no seed with a coverage profile reaches the branch",
+   "answered": 1
+  },
+  "libcsv.c|55|62|6|T|csv_parse": {
+   "status": "impossible",
+   "class": "dead",
+   "line": "libcsv.c:389",
+   "why": "quoted is always 1 in FIELD_MIGHT_HAVE_ENDED (entered only under `if (quoted)`), so `!quoted` short-circuits and `entry_pos == 0` is never evaluated at submits 427/430.",
+   "seed": "",
+   "diode": "not tried: no seed with a coverage profile reaches the branch",
+   "answered": 1
+  },
+  "libcsv.c|57|13|0|F|csv_fini": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:57",
+   "why": "cb1/cb2 are function-pointer callbacks; the macro only tests them for NULL and the harness always passes a real callback.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "libcsv.c|57|13|1|F|csv_parse": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:57",
+   "why": "cb1/cb2 are function-pointer callbacks; the macro only tests them for NULL and the harness always passes a real callback.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "libcsv.c|57|13|2|F|csv_parse": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:57",
+   "why": "cb1/cb2 are function-pointer callbacks; the macro only tests them for NULL and the harness always passes a real callback.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "libcsv.c|57|13|3|F|csv_parse": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:57",
+   "why": "cb1/cb2 are function-pointer callbacks; the macro only tests them for NULL and the harness always passes a real callback.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "libcsv.c|57|13|4|F|csv_parse": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:57",
+   "why": "cb1/cb2 are function-pointer callbacks; the macro only tests them for NULL and the harness always passes a real callback.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "libcsv.c|57|13|5|F|csv_parse": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:57",
+   "why": "cb1/cb2 are function-pointer callbacks; the macro only tests them for NULL and the harness always passes a real callback.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "libcsv.c|57|13|6|F|csv_parse": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:57",
+   "why": "cb1/cb2 are function-pointer callbacks; the macro only tests them for NULL and the harness always passes a real callback.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "libcsv.c|65|9|0|F|csv_fini": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:65",
+   "why": "cb1/cb2 are function-pointer callbacks; the macro only tests them for NULL and the harness always passes a real callback.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "libcsv.c|65|9|1|F|csv_parse": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:65",
+   "why": "cb1/cb2 are function-pointer callbacks; the macro only tests them for NULL and the harness always passes a real callback.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "libcsv.c|65|9|2|F|csv_parse": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:65",
+   "why": "cb1/cb2 are function-pointer callbacks; the macro only tests them for NULL and the harness always passes a real callback.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "libcsv.c|65|9|3|F|csv_parse": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:65",
+   "why": "cb1/cb2 are function-pointer callbacks; the macro only tests them for NULL and the harness always passes a real callback.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "libcsv.c|65|9|4|F|csv_parse": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:65",
+   "why": "cb1/cb2 are function-pointer callbacks; the macro only tests them for NULL and the harness always passes a real callback.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "libcsv.c|82|3|0|T|csv_error": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:82",
+   "why": "Assertion-failure direction of assert(p && ...): only taken when the parser pointer is NULL; the harness always passes &parsers[slot].",
+   "seed": "",
+   "diode": "not tried: no DFSan branch maps to this row",
+   "answered": 1
+  },
+  "libcsv.c|82|3|1|F|csv_error": {
+   "status": "special",
+   "class": "",
+   "line": "",
+   "why": "glibc's assert macro first writes the condition inside `sizeof((expr) ? 1 : 0)` purely for compiler warnings. Code inside sizeof is never executed, but the coverage tool still counts that ternary as a branch. Neither of its directions can run for any input, because it is not real runtime code.",
+   "seed": "",
+   "diode": "not tried: no DFSan branch maps to this row",
+   "answered": 1
+  },
+  "libcsv.c|82|3|1|T|csv_error": {
+   "status": "special",
+   "class": "",
+   "line": "",
+   "why": "glibc's assert macro first writes the condition inside `sizeof((expr) ? 1 : 0)` purely for compiler warnings. Code inside sizeof is never executed, but the coverage tool still counts that ternary as a branch. Neither of its directions can run for any input, because it is not real runtime code.",
+   "seed": "",
+   "diode": "not tried: no DFSan branch maps to this row",
+   "answered": 1
+  },
+  "libcsv.c|82|3|2|F|csv_error": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:82",
+   "why": "`p` false in assert(p && ...): parser pointer NULL; harness never passes NULL.",
+   "seed": "",
+   "diode": "tried, not reached (31 attempt(s), none produced an input that takes it)",
+   "answered": 1
+  },
+  "libcsv.c|82|3|3|F|csv_error": {
+   "status": "impossible",
+   "class": "dead",
+   "line": "libcsv.c:82",
+   "why": "The second operand of assert(p && \"received null csv_parser\") is a string literal, a non-null constant address, so it is always true.",
+   "seed": "",
+   "diode": "not tried: no DFSan branch maps to this row",
+   "answered": 1
+  },
+  "libcsv.c|102|7|0|T|csv_get_opts": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:102",
+   "why": "Tests the parser pointer p for NULL; the harness always passes &parsers[slot].",
+   "seed": "",
+   "diode": "tried, not reached (128 attempt(s), none produced an input that takes it)",
+   "answered": 1
+  },
+  "libcsv.c|112|7|0|T|csv_set_opts": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:112",
+   "why": "Tests the parser pointer p for NULL; the harness always passes &parsers[slot].",
+   "seed": "",
+   "diode": "tried, not reached (118 attempt(s), none produced an input that takes it)",
+   "answered": 1
+  },
+  "libcsv.c|123|7|0|T|csv_init": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:123",
+   "why": "Tests the parser pointer p for NULL; the harness always passes &parsers[slot].",
+   "seed": "",
+   "diode": "tried, not reached (276 attempt(s), none produced an input that takes it)",
+   "answered": 1
+  },
+  "libcsv.c|150|7|0|T|csv_free": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:150",
+   "why": "Tests the parser pointer p for NULL; the harness always passes &parsers[slot].",
+   "seed": "",
+   "diode": "tried, not reached (75 attempt(s), none produced an input that takes it)",
+   "answered": 1
+  },
+  "libcsv.c|153|23|0|F|csv_free": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:153",
+   "why": "Tests p->free_func for NULL; csv_init sets it to free and the harness only ever installs non-NULL free wrappers.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "libcsv.c|165|7|0|T|csv_fini": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:165",
+   "why": "Tests the parser pointer p for NULL; the harness always passes &parsers[slot].",
+   "seed": "",
+   "diode": "tried, not reached (30 attempt(s), none produced an input that takes it)",
+   "answered": 1
+  },
+  "libcsv.c|180|11|0|T|csv_fini": {
+   "status": "impossible",
+   "class": "internal_only",
+   "line": "libcsv.c:127",
+   "why": "Needs pstate outside 0..3. csv_init sets pstate=ROW_NOT_BEGUN (overwriting the harness prefill), and csv_parse/csv_fini only assign the constants 0..3, so only writing p->pstate by hand reaches the default/no-case path.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "libcsv.c|209|7|0|F|csv_set_delim": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:209",
+   "why": "Tests the parser pointer p for NULL; the harness always passes &parsers[slot].",
+   "seed": "",
+   "diode": "tried, not reached (132 attempt(s), none produced an input that takes it)",
+   "answered": 1
+  },
+  "libcsv.c|216|7|0|F|csv_set_quote": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:216",
+   "why": "Tests the parser pointer p for NULL; the harness always passes &parsers[slot].",
+   "seed": "",
+   "diode": "tried, not reached (132 attempt(s), none produced an input that takes it)",
+   "answered": 1
+  },
+  "libcsv.c|222|3|0|T|csv_get_delim": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:222",
+   "why": "Assertion-failure direction of assert(p && ...): only taken when the parser pointer is NULL; the harness always passes &parsers[slot].",
+   "seed": "",
+   "diode": "not tried: no DFSan branch maps to this row",
+   "answered": 1
+  },
+  "libcsv.c|222|3|1|F|csv_get_delim": {
+   "status": "special",
+   "class": "",
+   "line": "",
+   "why": "glibc's assert macro first writes the condition inside `sizeof((expr) ? 1 : 0)` purely for compiler warnings. Code inside sizeof is never executed, but the coverage tool still counts that ternary as a branch. Neither of its directions can run for any input, because it is not real runtime code.",
+   "seed": "",
+   "diode": "not tried: no DFSan branch maps to this row",
+   "answered": 1
+  },
+  "libcsv.c|222|3|1|T|csv_get_delim": {
+   "status": "special",
+   "class": "",
+   "line": "",
+   "why": "glibc's assert macro first writes the condition inside `sizeof((expr) ? 1 : 0)` purely for compiler warnings. Code inside sizeof is never executed, but the coverage tool still counts that ternary as a branch. Neither of its directions can run for any input, because it is not real runtime code.",
+   "seed": "",
+   "diode": "not tried: no DFSan branch maps to this row",
+   "answered": 1
+  },
+  "libcsv.c|222|3|2|F|csv_get_delim": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:222",
+   "why": "`p` false in assert(p && ...): parser pointer NULL; harness never passes NULL.",
+   "seed": "",
+   "diode": "tried, not reached (140 attempt(s), none produced an input that takes it)",
+   "answered": 1
+  },
+  "libcsv.c|222|3|3|F|csv_get_delim": {
+   "status": "impossible",
+   "class": "dead",
+   "line": "libcsv.c:222",
+   "why": "The second operand of assert(p && \"received null csv_parser\") is a string literal, a non-null constant address, so it is always true.",
+   "seed": "",
+   "diode": "not tried: no DFSan branch maps to this row",
+   "answered": 1
+  },
+  "libcsv.c|231|3|0|T|csv_get_quote": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:231",
+   "why": "Assertion-failure direction of assert(p && ...): only taken when the parser pointer is NULL; the harness always passes &parsers[slot].",
+   "seed": "",
+   "diode": "not tried: no DFSan branch maps to this row",
+   "answered": 1
+  },
+  "libcsv.c|231|3|1|F|csv_get_quote": {
+   "status": "special",
+   "class": "",
+   "line": "",
+   "why": "glibc's assert macro first writes the condition inside `sizeof((expr) ? 1 : 0)` purely for compiler warnings. Code inside sizeof is never executed, but the coverage tool still counts that ternary as a branch. Neither of its directions can run for any input, because it is not real runtime code.",
+   "seed": "",
+   "diode": "not tried: no DFSan branch maps to this row",
+   "answered": 1
+  },
+  "libcsv.c|231|3|1|T|csv_get_quote": {
+   "status": "special",
+   "class": "",
+   "line": "",
+   "why": "glibc's assert macro first writes the condition inside `sizeof((expr) ? 1 : 0)` purely for compiler warnings. Code inside sizeof is never executed, but the coverage tool still counts that ternary as a branch. Neither of its directions can run for any input, because it is not real runtime code.",
+   "seed": "",
+   "diode": "not tried: no DFSan branch maps to this row",
+   "answered": 1
+  },
+  "libcsv.c|231|3|2|F|csv_get_quote": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:231",
+   "why": "`p` false in assert(p && ...): parser pointer NULL; harness never passes NULL.",
+   "seed": "",
+   "diode": "tried, not reached (143 attempt(s), none produced an input that takes it)",
+   "answered": 1
+  },
+  "libcsv.c|231|3|3|F|csv_get_quote": {
+   "status": "impossible",
+   "class": "dead",
+   "line": "libcsv.c:231",
+   "why": "The second operand of assert(p && \"received null csv_parser\") is a string literal, a non-null constant address, so it is always true.",
+   "seed": "",
+   "diode": "not tried: no DFSan branch maps to this row",
+   "answered": 1
+  },
+  "libcsv.c|241|7|0|F|csv_set_space_func": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:241",
+   "why": "Only tests p for NULL; the harness always passes a live parser.",
+   "seed": "",
+   "diode": "tried, not reached (27 attempt(s), none produced an input that takes it)",
+   "answered": 2
+  },
+  "libcsv.c|248|7|0|F|csv_set_term_func": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:248",
+   "why": "Only tests p for NULL.",
+   "seed": "",
+   "diode": "tried, not reached (67 attempt(s), none produced an input that takes it)",
+   "answered": 2
+  },
+  "libcsv.c|255|7|0|F|csv_set_realloc_func": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:255",
+   "why": "Only tests p for NULL.",
+   "seed": "",
+   "diode": "tried, not reached (108 attempt(s), none produced an input that takes it)",
+   "answered": 2
+  },
+  "libcsv.c|255|12|0|F|csv_set_realloc_func": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:255",
+   "why": "Only tests the function pointer f for NULL.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 2
+  },
+  "libcsv.c|262|7|0|F|csv_set_free_func": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:262",
+   "why": "Only tests p for NULL.",
+   "seed": "",
+   "diode": "tried, not reached (128 attempt(s), none produced an input that takes it)",
+   "answered": 2
+  },
+  "libcsv.c|262|12|0|F|csv_set_free_func": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:262",
+   "why": "Only tests the function pointer f for NULL.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 2
+  },
+  "libcsv.c|269|7|0|F|csv_set_blk_size": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:269",
+   "why": "Only tests p for NULL.",
+   "seed": "",
+   "diode": "tried, not reached (141 attempt(s), none produced an input that takes it)",
+   "answered": 2
+  },
+  "libcsv.c|276|7|0|F|csv_get_buffer_size": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:276",
+   "why": "Only tests p for NULL.",
+   "seed": "",
+   "diode": "tried, not reached (27 attempt(s), none produced an input that takes it)",
+   "answered": 2
+  },
+  "libcsv.c|284|7|0|T|csv_increase_buffer": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:284",
+   "why": "Only tests p for NULL; callers pass a valid parser.",
+   "seed": "",
+   "diode": "tried, not reached (209 attempt(s), none produced an input that takes it)",
+   "answered": 2
+  },
+  "libcsv.c|285|7|0|T|csv_increase_buffer": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:285",
+   "why": "Only tests realloc_func for NULL; csv_init sets it to realloc and csv_set_realloc_func refuses NULL.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 2
+  },
+  "libcsv.c|306|9|0|T|csv_increase_buffer": {
+   "status": "special",
+   "class": "",
+   "line": "",
+   "why": "In the source this branch is true whenever blk_size is 0, and try/t3 (csv_set_blk_size(0) then csv_parse) does exactly that. But in the coverage build the compiler split the code: the blk_size==0 case is decided on the path where the line-296 test is false, and the counter labelled 306:9 sits only on the path where line 296 is true (./run_seeds shows 306:9 executed only for blk_size near SIZE_MAX). On that path to_add is SIZE_MAX - entry_size, which is zero only if the entry buffer is already SIZE_MAX bytes, which no real allocation reaches; so the real branch is taken by an input but the counted edge cannot be.",
+   "seed": "",
+   "diode": "tried, not reached (43 attempt(s), none produced an input that takes it)",
+   "answered": 2
+  },
+  "libcsv.c|321|3|0|T|csv_parse": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:321",
+   "why": "Assertion-failure direction of assert(p && ...): only taken when the parser pointer is NULL; the harness always passes &parsers[slot].",
+   "seed": "",
+   "diode": "not tried: no DFSan branch maps to this row",
+   "answered": 1
+  },
+  "libcsv.c|321|3|1|F|csv_parse": {
+   "status": "special",
+   "class": "",
+   "line": "",
+   "why": "glibc's assert macro first writes the condition inside `sizeof((expr) ? 1 : 0)` purely for compiler warnings. Code inside sizeof is never executed, but the coverage tool still counts that ternary as a branch. Neither of its directions can run for any input, because it is not real runtime code.",
+   "seed": "",
+   "diode": "not tried: no DFSan branch maps to this row",
+   "answered": 1
+  },
+  "libcsv.c|321|3|1|T|csv_parse": {
+   "status": "special",
+   "class": "",
+   "line": "",
+   "why": "glibc's assert macro first writes the condition inside `sizeof((expr) ? 1 : 0)` purely for compiler warnings. Code inside sizeof is never executed, but the coverage tool still counts that ternary as a branch. Neither of its directions can run for any input, because it is not real runtime code.",
+   "seed": "",
+   "diode": "not tried: no DFSan branch maps to this row",
+   "answered": 1
+  },
+  "libcsv.c|321|3|2|F|csv_parse": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:321",
+   "why": "`p` false in assert(p && ...): parser pointer NULL; harness never passes NULL.",
+   "seed": "",
+   "diode": "tried, not reached (175 attempt(s), none produced an input that takes it)",
+   "answered": 1
+  },
+  "libcsv.c|321|3|3|F|csv_parse": {
+   "status": "impossible",
+   "class": "dead",
+   "line": "libcsv.c:321",
+   "why": "The second operand of assert(p && \"received null csv_parser\") is a string literal, a non-null constant address, so it is always true.",
+   "seed": "",
+   "diode": "not tried: no DFSan branch maps to this row",
+   "answered": 1
+  },
+  "libcsv.c|323|7|0|T|csv_parse": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:323",
+   "why": "s == NULL: harness always passes a heap buffer for s.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "libcsv.c|461|6|0|T|csv_parse": {
+   "status": "impossible",
+   "class": "internal_only",
+   "line": "libcsv.c:127",
+   "why": "Needs pstate outside 0..3. csv_init sets pstate=ROW_NOT_BEGUN (overwriting the harness prefill), and csv_parse/csv_fini only assign the constants 0..3, so only writing p->pstate by hand reaches the default/no-case path.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "libcsv.c|488|7|0|T|csv_write2": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:488",
+   "why": "Only tests src for NULL; the harness never passes NULL.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 2
+  },
+  "libcsv.c|491|7|0|T|csv_write2": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:491",
+   "why": "Only tests dest for NULL.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 2
+  },
+  "libcsv.c|502|11|0|F|csv_write2": {
+   "status": "impossible",
+   "class": "infeasible",
+   "line": "libcsv.c:498",
+   "why": "chars grows by at most 2 per source byte plus 2, so reaching SIZE_MAX needs a source buffer of about SIZE_MAX/2 bytes, far beyond addressable memory (harness input is capped at 64 KiB).",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 2
+  },
+  "libcsv.c|506|9|0|F|csv_write2": {
+   "status": "impossible",
+   "class": "infeasible",
+   "line": "libcsv.c:498",
+   "why": "chars grows by at most 2 per source byte plus 2, so reaching SIZE_MAX needs a source buffer of about SIZE_MAX/2 bytes, far beyond addressable memory (harness input is capped at 64 KiB).",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 2
+  },
+  "libcsv.c|513|7|0|F|csv_write2": {
+   "status": "impossible",
+   "class": "infeasible",
+   "line": "libcsv.c:498",
+   "why": "chars grows by at most 2 per source byte plus 2, so reaching SIZE_MAX needs a source buffer of about SIZE_MAX/2 bytes, far beyond addressable memory (harness input is capped at 64 KiB).",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 2
+  },
+  "libcsv.c|523|7|0|T|csv_fwrite2": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:523",
+   "why": "Only tests fp for NULL.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 2
+  },
+  "libcsv.c|523|21|0|T|csv_fwrite2": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "libcsv.c:523",
+   "why": "Only tests src for NULL.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 2
+  },
+  "libcsv.c|526|7|0|T|csv_fwrite2": {
+   "status": "api_gap",
+   "class": "",
+   "line": "",
+   "why": "csv_fwrite2 returns EOF here only if the very first fputc fails. The harness always passes an fmemopen stream of cap+1 >= 1 bytes, and glibc accepts the first byte even into a 1-byte buffer (tested cap=0 with several quote values). A full, zero-capacity, read-only or otherwise failing FILE* would take it, but the harness never provides one.",
+   "seed": "",
+   "diode": "not tried: no DFSan branch maps to this row",
+   "answered": 2,
+   "gap": "stream_no_room"
+  }
+ }
+}

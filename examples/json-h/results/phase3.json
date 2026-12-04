@@ -1,0 +1,328 @@
+{
+ "variant": "t15",
+ "app": "tractor-json-h_flipper_test",
+ "profdata": "$COMFORT_FUZZ_WORK/arms_param/t15/tractor-json-h_flipper_test/afl_s1/replay/merged.profdata",
+ "binary": "$COMFORT_FUZZ_WORK/param/t15/apps/tractor-json-h_flipper_test/default/install/bin/tractor-json-h_flipper_test",
+ "corpus": 15403,
+ "covered": 1181,
+ "total": 1244,
+ "covered_union": 1181,
+ "files": [
+  "json.h"
+ ],
+ "afl_measure": {
+  "branch_covered": 1181,
+  "branch_count": 1244
+ },
+ "from_variant_total": null,
+ "api": {
+  "functions_called": 13,
+  "functions": 13,
+  "params_varied": 25,
+  "params": 25,
+  "fields_varied": 12,
+  "fields": 15,
+  "single_valued": [
+   "json_array_element_s.value",
+   "json_object_element_s.name",
+   "json_object_element_s.value"
+  ]
+ },
+ "by_function": [
+  {
+   "function": "json_parse_value",
+   "covered": 74,
+   "total": 100
+  },
+  {
+   "function": "json_parse_string",
+   "covered": 40,
+   "total": 46
+  },
+  {
+   "function": "json_parse_ex",
+   "covered": 16,
+   "total": 20
+  },
+  {
+   "function": "json_write_minified",
+   "covered": 7,
+   "total": 10
+  },
+  {
+   "function": "json_write_pretty",
+   "covered": 15,
+   "total": 18
+  },
+  {
+   "function": "json_get_array_size",
+   "covered": 20,
+   "total": 22
+  },
+  {
+   "function": "json_get_number_size",
+   "covered": 174,
+   "total": 176
+  },
+  {
+   "function": "json_get_object_size",
+   "covered": 56,
+   "total": 58
+  },
+  {
+   "function": "json_hexadecimal_value",
+   "covered": 6,
+   "total": 8
+  },
+  {
+   "function": "json_write_minified_object",
+   "covered": 6,
+   "total": 8
+  },
+  {
+   "function": "json_write_pretty_object",
+   "covered": 22,
+   "total": 24
+  },
+  {
+   "function": "json_extract_value_ex",
+   "covered": 3,
+   "total": 4
+  },
+  {
+   "function": "json_parse_array",
+   "covered": 15,
+   "total": 16
+  },
+  {
+   "function": "json_skip_all_skippables",
+   "covered": 13,
+   "total": 14
+  },
+  {
+   "function": "json_write_minified_array",
+   "covered": 5,
+   "total": 6
+  },
+  {
+   "function": "json_write_minified_get_object_size",
+   "covered": 7,
+   "total": 8
+  },
+  {
+   "function": "json_write_minified_value",
+   "covered": 15,
+   "total": 16
+  },
+  {
+   "function": "json_write_pretty_array",
+   "covered": 21,
+   "total": 22
+  },
+  {
+   "function": "json_write_pretty_get_object_size",
+   "covered": 7,
+   "total": 8
+  },
+  {
+   "function": "json_write_pretty_value",
+   "covered": 15,
+   "total": 16
+  },
+  {
+   "function": "is_valid_unquoted_key_char",
+   "covered": 16,
+   "total": 16
+  },
+  {
+   "function": "json_extract_copy_value",
+   "covered": 16,
+   "total": 16
+  },
+  {
+   "function": "json_extract_get_array_size",
+   "covered": 2,
+   "total": 2
+  },
+  {
+   "function": "json_extract_get_object_size",
+   "covered": 2,
+   "total": 2
+  },
+  {
+   "function": "json_extract_get_value_size",
+   "covered": 10,
+   "total": 10
+  },
+  {
+   "function": "json_get_key_size",
+   "covered": 14,
+   "total": 14
+  },
+  {
+   "function": "json_get_string_size",
+   "covered": 82,
+   "total": 82
+  },
+  {
+   "function": "json_get_value_size",
+   "covered": 110,
+   "total": 110
+  },
+  {
+   "function": "json_hexadecimal_digit",
+   "covered": 12,
+   "total": 12
+  },
+  {
+   "function": "json_parse_key",
+   "covered": 8,
+   "total": 8
+  },
+  {
+   "function": "json_parse_number",
+   "covered": 76,
+   "total": 76
+  },
+  {
+   "function": "json_parse_object",
+   "covered": 28,
+   "total": 28
+  },
+  {
+   "function": "json_skip_c_style_comments",
+   "covered": 22,
+   "total": 22
+  },
+  {
+   "function": "json_skip_whitespace",
+   "covered": 24,
+   "total": 24
+  },
+  {
+   "function": "json_value_as_array",
+   "covered": 2,
+   "total": 2
+  },
+  {
+   "function": "json_value_as_number",
+   "covered": 2,
+   "total": 2
+  },
+  {
+   "function": "json_value_as_object",
+   "covered": 2,
+   "total": 2
+  },
+  {
+   "function": "json_value_as_string",
+   "covered": 2,
+   "total": 2
+  },
+  {
+   "function": "json_write_get_number_size",
+   "covered": 58,
+   "total": 58
+  },
+  {
+   "function": "json_write_get_string_size",
+   "covered": 18,
+   "total": 18
+  },
+  {
+   "function": "json_write_minified_get_array_size",
+   "covered": 6,
+   "total": 6
+  },
+  {
+   "function": "json_write_minified_get_value_size",
+   "covered": 16,
+   "total": 16
+  },
+  {
+   "function": "json_write_number",
+   "covered": 76,
+   "total": 76
+  },
+  {
+   "function": "json_write_pretty_get_array_size",
+   "covered": 6,
+   "total": 6
+  },
+  {
+   "function": "json_write_pretty_get_value_size",
+   "covered": 16,
+   "total": 16
+  },
+  {
+   "function": "json_write_string",
+   "covered": 18,
+   "total": 18
+  }
+ ],
+ "missed": [
+  "json.h|513|7|0|T|json_hexadecimal_value",
+  "json.h|521|22|0|T|json_hexadecimal_value",
+  "json.h|685|7|0|T|json_skip_all_skippables",
+  "json.h|942|7|0|T|json_get_object_size",
+  "json.h|958|9|0|T|json_get_object_size",
+  "json.h|1096|7|0|T|json_get_array_size",
+  "json.h|1102|7|0|T|json_get_array_size",
+  "json.h|1200|9|0|F|json_get_number_size",
+  "json.h|1253|13|0|F|json_get_number_size",
+  "json.h|1530|7|0|T|json_parse_string",
+  "json.h|1534|13|0|T|json_parse_string",
+  "json.h|1603|7|0|T|json_parse_string",
+  "json.h|1607|13|0|F|json_parse_string",
+  "json.h|1607|13|0|T|json_parse_string",
+  "json.h|1613|7|0|T|json_parse_string",
+  "json.h|1893|12|0|F|json_parse_array",
+  "json.h|2062|11|0|F|json_parse_value",
+  "json.h|2063|11|0|F|json_parse_value",
+  "json.h|2063|37|0|F|json_parse_value",
+  "json.h|2064|11|0|F|json_parse_value",
+  "json.h|2069|18|0|F|json_parse_value",
+  "json.h|2069|44|0|F|json_parse_value",
+  "json.h|2070|18|0|F|json_parse_value",
+  "json.h|2070|44|0|F|json_parse_value",
+  "json.h|2074|18|0|F|json_parse_value",
+  "json.h|2075|18|0|F|json_parse_value",
+  "json.h|2075|44|0|F|json_parse_value",
+  "json.h|2076|18|0|F|json_parse_value",
+  "json.h|2080|18|0|F|json_parse_value",
+  "json.h|2081|18|0|F|json_parse_value",
+  "json.h|2082|18|0|F|json_parse_value",
+  "json.h|2082|44|0|F|json_parse_value",
+  "json.h|2087|18|0|F|json_parse_value",
+  "json.h|2088|18|0|F|json_parse_value",
+  "json.h|2088|42|0|F|json_parse_value",
+  "json.h|2089|18|0|F|json_parse_value",
+  "json.h|2089|44|0|F|json_parse_value",
+  "json.h|2090|18|0|F|json_parse_value",
+  "json.h|2090|44|0|F|json_parse_value",
+  "json.h|2091|18|0|F|json_parse_value",
+  "json.h|2091|44|0|F|json_parse_value",
+  "json.h|2092|18|0|F|json_parse_value",
+  "json.h|2120|7|0|T|json_parse_ex",
+  "json.h|2173|7|0|T|json_parse_ex",
+  "json.h|2175|9|0|F|json_parse_ex",
+  "json.h|2175|9|0|T|json_parse_ex",
+  "json.h|2456|7|0|T|json_extract_value_ex",
+  "json.h|2716|9|0|T|json_write_minified_get_object_size",
+  "json.h|3011|9|0|T|json_write_minified_array",
+  "json.h|3037|9|0|T|json_write_minified_object",
+  "json.h|3046|9|0|T|json_write_minified_object",
+  "json.h|3061|3|0|T|json_write_minified_value",
+  "json.h|3101|7|0|T|json_write_minified",
+  "json.h|3114|7|0|T|json_write_minified",
+  "json.h|3121|7|0|T|json_write_minified",
+  "json.h|3207|11|0|T|json_write_pretty_get_object_size",
+  "json.h|3305|11|0|T|json_write_pretty_array",
+  "json.h|3361|11|0|T|json_write_pretty_object",
+  "json.h|3374|11|0|T|json_write_pretty_object",
+  "json.h|3403|3|0|T|json_write_pretty_value",
+  "json.h|3446|7|0|T|json_write_pretty",
+  "json.h|3476|7|0|T|json_write_pretty",
+  "json.h|3483|7|0|T|json_write_pretty"
+ ]
+}

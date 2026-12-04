@@ -1,0 +1,50 @@
+# What the pipeline builds.  Paths are relative to src/.
+name = "json-h"
+# Public headers; "h:LO-HI" limits the public declarations to those lines.
+# json.h is one header: the public part is its extern "C" declaration block.
+headers = ["json.h:67-402"]
+# Library .c files to compile; a header-only library has none.
+sources = []
+# Extra include directories.
+include = []
+cflags = ""
+libs = ""
+# Seconds one run of the harness may take.
+timeout = 7
+
+# What the harness brief tells the model about parameters.
+
+[annotations.buffers.json_parse]
+src = "src_size"
+
+[annotations.buffers.json_parse_ex]
+src = "src_size"
+
+[annotations.cstrings]
+json_write_pretty = ["indent", "newline"]
+
+[annotations.out]
+json_parse_ex = ["result"]
+json_write_minified = ["out_size"]
+json_write_pretty = ["out_size"]
+
+[annotations.struct_fields."json_string_s.string"]
+len = "string_size"
+
+[annotations.struct_fields."json_number_s.number"]
+len = "number_size"
+
+[annotations.struct_fields."json_value_s.payload"]
+tag = "type"
+
+[annotations.struct_fields."json_value_s.payload".cases]
+json_type_string = "json_string_s"
+json_type_number = "json_number_s"
+json_type_object = "json_object_s"
+json_type_array = "json_array_s"
+
+[annotations.nullable]
+json_parse_ex = ["alloc_func_ptr", "user_data", "result"]
+json_extract_value_ex = ["alloc_func_ptr", "user_data"]
+json_write_minified = ["out_size"]
+json_write_pretty = ["indent", "newline", "out_size"]

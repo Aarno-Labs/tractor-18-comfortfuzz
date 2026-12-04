@@ -1,0 +1,684 @@
+{
+ "app": "tractor-json-h_flipper_test",
+ "variant": "t15",
+ "covered_phase3": 1181,
+ "total": 1244,
+ "sessions": [
+  {
+   "n": 1,
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "directions": 63,
+   "cost_usd": 2.1822024000000004,
+   "wall_secs": 450.9,
+   "turns": 31,
+   "is_error": false,
+   "reply": "All 63 directions are settled in `account.json`: 33 have seeds that `./run_seeds` confirms, and 30 are marked impossible (21 dead, 5 fault_only, 4 null_check). The seeds rely on a parser bug: with the NaN/Infinity flag set, the validation pass accepts `NaN.5` as one number but the parse pass stops after `NaN`, so the two passes get out of step. Note that `seeds/bad_hex_escape` takes no listed dire",
+   "results": {
+    "impossible:dead": 21,
+    "covered": 33,
+    "impossible:null_check": 4,
+    "impossible:fault_only": 5
+   },
+   "date": "2026-11-30 18:23"
+  }
+ ],
+ "diode_runs": [
+  {
+   "out": "$COMFORT_FUZZ_WORK/arms_param/t15/tractor-json-h_flipper_test/phase4_diode/2026-11-30_181344",
+   "mode": "first",
+   "rc": 0,
+   "timed_out": false,
+   "wall_secs": 73.6,
+   "trace_secs": 10,
+   "plan_secs": 10,
+   "solve_secs": 52,
+   "seeds": 247,
+   "generated": 129,
+   "directions": 63,
+   "results": {
+    "refuted (a generated input takes the direction)": 0,
+    "not tried, condition not on input": 21,
+    "tried, not reached": 38,
+    "not tried, no seed reaches the branch": 4
+   },
+   "refuted": [],
+   "date": "2026-11-30 18:15"
+  }
+ ],
+ "rows": {
+  "json.h|513|7|0|T|json_hexadecimal_value": {
+   "status": "impossible",
+   "class": "dead",
+   "line": "json.h:778",
+   "why": "Both callers (json.h:778 and json.h:1534) pass the constant size 4, never > 16.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "json.h|521|22|0|T|json_hexadecimal_value": {
+   "status": "impossible",
+   "class": "dead",
+   "line": "json.h:500",
+   "why": "Column 22 is the 'digit > 15' operand; json_hexadecimal_digit returns -1 or 0..15 (largest is 'F'-'A'+10 = 15 at json.h:500), and -1 is caught by the 'digit < 0' operand first.",
+   "seed": "",
+   "diode": "tried, not reached (40 attempt(s), none produced an input that takes it)",
+   "answered": 1
+  },
+  "json.h|685|7|0|T|json_skip_all_skippables": {
+   "status": "impossible",
+   "class": "dead",
+   "line": "json.h:676",
+   "why": "The loop exits only when skip_whitespace (or skip_c_style_comments) returns 0 without moving offset; offset == size is caught at loop top (json.h:676, and json.h:658/667 on the comments path), so after the loop offset != size.",
+   "seed": "",
+   "diode": "tried, not reached (496 attempt(s), none produced an input that takes it)",
+   "answered": 1
+  },
+  "json.h|942|7|0|T|json_get_object_size": {
+   "status": "covered",
+   "class": "",
+   "line": "",
+   "why": "",
+   "seed": "$COMFORT_FUZZ_WORK/arms_param/t15/tractor-json-h_flipper_test/input_first/phase4/seeds/4599e75dd6131d1a.bin",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "by": "llm s1",
+   "claimed": null,
+   "answered": 1
+  },
+  "json.h|958|9|0|T|json_get_object_size": {
+   "status": "impossible",
+   "class": "dead",
+   "line": "json.h:951",
+   "why": "Non-global calls come only from json_get_value_size case '{' (json.h:1433); the global path clears is_global_object only when json.h:951 saw '{'. So src[offset] is always '{' here.",
+   "seed": "",
+   "diode": "tried, not reached (147 attempt(s), none produced an input that takes it)",
+   "answered": 1
+  },
+  "json.h|1096|7|0|T|json_get_array_size": {
+   "status": "covered",
+   "class": "",
+   "line": "",
+   "why": "",
+   "seed": "$COMFORT_FUZZ_WORK/arms_param/t15/tractor-json-h_flipper_test/input_first/phase4/seeds/fafc25d508230ad0.bin",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "by": "llm s1",
+   "claimed": null,
+   "answered": 1
+  },
+  "json.h|1102|7|0|T|json_get_array_size": {
+   "status": "impossible",
+   "class": "dead",
+   "line": "json.h:1435",
+   "why": "json_get_array_size is called only from json_get_value_size case '[' (json.h:1435), so src[offset] is always '['.",
+   "seed": "",
+   "diode": "tried, not reached (44 attempt(s), none produced an input that takes it)",
+   "answered": 1
+  },
+  "json.h|1200|9|0|F|json_get_number_size": {
+   "status": "impossible",
+   "class": "dead",
+   "line": "json.h:1414",
+   "why": "json_get_number_size is only called from json_get_value_size after json_skip_all_skippables (json.h:1414) has ensured offset < size, and offset is unchanged when the hex test fails.",
+   "seed": "",
+   "diode": "tried, not reached (102 attempt(s), none produced an input that takes it)",
+   "answered": 1
+  },
+  "json.h|1253|13|0|F|json_get_number_size": {
+   "status": "impossible",
+   "class": "dead",
+   "line": "json.h:1216",
+   "why": "inf_or_nan is set only after matching Infinity under 'offset + 8 < size' (json.h:1216) or NaN under 'offset + 3 < size' (json.h:1234); after advancing past the keyword offset < size still holds.",
+   "seed": "",
+   "diode": "tried, not reached (38 attempt(s), none produced an input that takes it)",
+   "answered": 1
+  },
+  "json.h|1530|7|0|T|json_parse_string": {
+   "status": "covered",
+   "class": "",
+   "line": "",
+   "why": "",
+   "seed": "$COMFORT_FUZZ_WORK/arms_param/t15/tractor-json-h_flipper_test/input_first/phase4/seeds/872191f0b781ee8f.bin",
+   "diode": "tried, not reached (28 attempt(s), none produced an input that takes it)",
+   "by": "llm s1",
+   "claimed": null,
+   "answered": 1
+  },
+  "json.h|1534|13|0|T|json_parse_string": {
+   "status": "covered",
+   "class": "",
+   "line": "",
+   "why": "",
+   "seed": "$COMFORT_FUZZ_WORK/arms_param/t15/tractor-json-h_flipper_test/input_first/phase4/seeds/8007e282cb55a602.bin",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "by": "llm s1",
+   "claimed": null,
+   "answered": 1
+  },
+  "json.h|1603|7|0|T|json_parse_string": {
+   "status": "covered",
+   "class": "",
+   "line": "",
+   "why": "",
+   "seed": "$COMFORT_FUZZ_WORK/arms_param/t15/tractor-json-h_flipper_test/input_first/phase4/seeds/78003ecbc8f09e5b.bin",
+   "diode": "tried, not reached (28 attempt(s), none produced an input that takes it)",
+   "by": "llm s1",
+   "claimed": null,
+   "answered": 1
+  },
+  "json.h|1607|13|0|F|json_parse_string": {
+   "status": "covered",
+   "class": "",
+   "line": "",
+   "why": "",
+   "seed": "$COMFORT_FUZZ_WORK/arms_param/t15/tractor-json-h_flipper_test/input_first/phase4/seeds/998ef0472f5918c8.bin",
+   "diode": "not tried: no seed with a coverage profile reaches the branch",
+   "by": "llm s1",
+   "claimed": null,
+   "answered": 1
+  },
+  "json.h|1607|13|0|T|json_parse_string": {
+   "status": "covered",
+   "class": "",
+   "line": "",
+   "why": "",
+   "seed": "$COMFORT_FUZZ_WORK/arms_param/t15/tractor-json-h_flipper_test/input_first/phase4/seeds/78003ecbc8f09e5b.bin",
+   "diode": "not tried: no seed with a coverage profile reaches the branch",
+   "by": "llm s1",
+   "claimed": null,
+   "answered": 1
+  },
+  "json.h|1613|7|0|T|json_parse_string": {
+   "status": "covered",
+   "class": "",
+   "line": "",
+   "why": "",
+   "seed": "$COMFORT_FUZZ_WORK/arms_param/t15/tractor-json-h_flipper_test/input_first/phase4/seeds/ca9c05ca8e2ca5c4.bin",
+   "diode": "tried, not reached (28 attempt(s), none produced an input that takes it)",
+   "by": "llm s1",
+   "claimed": null,
+   "answered": 1
+  },
+  "json.h|1893|12|0|F|json_parse_array": {
+   "status": "covered",
+   "class": "",
+   "line": "",
+   "why": "",
+   "seed": "$COMFORT_FUZZ_WORK/arms_param/t15/tractor-json-h_flipper_test/input_first/phase4/seeds/ad0567c029cbf358.bin",
+   "diode": "tried, not reached (20 attempt(s), none produced an input that takes it)",
+   "by": "llm s1",
+   "claimed": null,
+   "answered": 1
+  },
+  "json.h|2062|11|0|F|json_parse_value": {
+   "status": "covered",
+   "class": "",
+   "line": "",
+   "why": "",
+   "seed": "$COMFORT_FUZZ_WORK/arms_param/t15/tractor-json-h_flipper_test/input_first/phase4/seeds/ad0567c029cbf358.bin",
+   "diode": "tried, not reached (60 attempt(s), none produced an input that takes it)",
+   "by": "llm s1",
+   "claimed": null,
+   "answered": 1
+  },
+  "json.h|2063|11|0|F|json_parse_value": {
+   "status": "covered",
+   "class": "",
+   "line": "",
+   "why": "",
+   "seed": "$COMFORT_FUZZ_WORK/arms_param/t15/tractor-json-h_flipper_test/input_first/phase4/seeds/7cf591c7f6252089.bin",
+   "diode": "tried, not reached (11 attempt(s), none produced an input that takes it)",
+   "by": "llm s1",
+   "claimed": null,
+   "answered": 1
+  },
+  "json.h|2063|37|0|F|json_parse_value": {
+   "status": "covered",
+   "class": "",
+   "line": "",
+   "why": "",
+   "seed": "$COMFORT_FUZZ_WORK/arms_param/t15/tractor-json-h_flipper_test/input_first/phase4/seeds/7cf591c7f6252089.bin",
+   "diode": "tried, not reached (11 attempt(s), none produced an input that takes it)",
+   "by": "llm s1",
+   "claimed": null,
+   "answered": 1
+  },
+  "json.h|2064|11|0|F|json_parse_value": {
+   "status": "covered",
+   "class": "",
+   "line": "",
+   "why": "",
+   "seed": "$COMFORT_FUZZ_WORK/arms_param/t15/tractor-json-h_flipper_test/input_first/phase4/seeds/7cf591c7f6252089.bin",
+   "diode": "tried, not reached (11 attempt(s), none produced an input that takes it)",
+   "by": "llm s1",
+   "claimed": null,
+   "answered": 1
+  },
+  "json.h|2069|18|0|F|json_parse_value": {
+   "status": "covered",
+   "class": "",
+   "line": "",
+   "why": "",
+   "seed": "$COMFORT_FUZZ_WORK/arms_param/t15/tractor-json-h_flipper_test/input_first/phase4/seeds/7cf591c7f6252089.bin",
+   "diode": "tried, not reached (15 attempt(s), none produced an input that takes it)",
+   "by": "llm s1",
+   "claimed": null,
+   "answered": 1
+  },
+  "json.h|2069|44|0|F|json_parse_value": {
+   "status": "covered",
+   "class": "",
+   "line": "",
+   "why": "",
+   "seed": "$COMFORT_FUZZ_WORK/arms_param/t15/tractor-json-h_flipper_test/input_first/phase4/seeds/7cf591c7f6252089.bin",
+   "diode": "tried, not reached (15 attempt(s), none produced an input that takes it)",
+   "by": "llm s1",
+   "claimed": null,
+   "answered": 1
+  },
+  "json.h|2070|18|0|F|json_parse_value": {
+   "status": "covered",
+   "class": "",
+   "line": "",
+   "why": "",
+   "seed": "$COMFORT_FUZZ_WORK/arms_param/t15/tractor-json-h_flipper_test/input_first/phase4/seeds/7cf591c7f6252089.bin",
+   "diode": "tried, not reached (15 attempt(s), none produced an input that takes it)",
+   "by": "llm s1",
+   "claimed": null,
+   "answered": 1
+  },
+  "json.h|2070|44|0|F|json_parse_value": {
+   "status": "covered",
+   "class": "",
+   "line": "",
+   "why": "",
+   "seed": "$COMFORT_FUZZ_WORK/arms_param/t15/tractor-json-h_flipper_test/input_first/phase4/seeds/7cf591c7f6252089.bin",
+   "diode": "tried, not reached (15 attempt(s), none produced an input that takes it)",
+   "by": "llm s1",
+   "claimed": null,
+   "answered": 1
+  },
+  "json.h|2074|18|0|F|json_parse_value": {
+   "status": "covered",
+   "class": "",
+   "line": "",
+   "why": "",
+   "seed": "$COMFORT_FUZZ_WORK/arms_param/t15/tractor-json-h_flipper_test/input_first/phase4/seeds/ad0567c029cbf358.bin",
+   "diode": "tried, not reached (41 attempt(s), none produced an input that takes it)",
+   "by": "llm s1",
+   "claimed": null,
+   "answered": 1
+  },
+  "json.h|2075|18|0|F|json_parse_value": {
+   "status": "covered",
+   "class": "",
+   "line": "",
+   "why": "",
+   "seed": "$COMFORT_FUZZ_WORK/arms_param/t15/tractor-json-h_flipper_test/input_first/phase4/seeds/7cf591c7f6252089.bin",
+   "diode": "tried, not reached (14 attempt(s), none produced an input that takes it)",
+   "by": "llm s1",
+   "claimed": null,
+   "answered": 1
+  },
+  "json.h|2075|44|0|F|json_parse_value": {
+   "status": "covered",
+   "class": "",
+   "line": "",
+   "why": "",
+   "seed": "$COMFORT_FUZZ_WORK/arms_param/t15/tractor-json-h_flipper_test/input_first/phase4/seeds/7cf591c7f6252089.bin",
+   "diode": "tried, not reached (14 attempt(s), none produced an input that takes it)",
+   "by": "llm s1",
+   "claimed": null,
+   "answered": 1
+  },
+  "json.h|2076|18|0|F|json_parse_value": {
+   "status": "covered",
+   "class": "",
+   "line": "",
+   "why": "",
+   "seed": "$COMFORT_FUZZ_WORK/arms_param/t15/tractor-json-h_flipper_test/input_first/phase4/seeds/7cf591c7f6252089.bin",
+   "diode": "tried, not reached (14 attempt(s), none produced an input that takes it)",
+   "by": "llm s1",
+   "claimed": null,
+   "answered": 1
+  },
+  "json.h|2080|18|0|F|json_parse_value": {
+   "status": "impossible",
+   "class": "dead",
+   "line": "json.h:1210",
+   "why": "The parse pass can only get out of step with the size pass through a NaN/Infinity number followed by '.digits' (size pass accepts it, json_parse_number stops after NaN), which needs json_parse_flags_allow_inf_and_nan (checked at json.h:1210). With that flag clear both passes stay in step and this default branch only ever sees true/false/null, which match before this condition is evaluated.",
+   "seed": "",
+   "diode": "tried, not reached (28 attempt(s), none produced an input that takes it)",
+   "answered": 1
+  },
+  "json.h|2081|18|0|F|json_parse_value": {
+   "status": "covered",
+   "class": "",
+   "line": "",
+   "why": "",
+   "seed": "$COMFORT_FUZZ_WORK/arms_param/t15/tractor-json-h_flipper_test/input_first/phase4/seeds/ad0567c029cbf358.bin",
+   "diode": "tried, not reached (28 attempt(s), none produced an input that takes it)",
+   "by": "llm s1",
+   "claimed": null,
+   "answered": 1
+  },
+  "json.h|2082|18|0|F|json_parse_value": {
+   "status": "covered",
+   "class": "",
+   "line": "",
+   "why": "",
+   "seed": "$COMFORT_FUZZ_WORK/arms_param/t15/tractor-json-h_flipper_test/input_first/phase4/seeds/7cf591c7f6252089.bin",
+   "diode": "tried, not reached (15 attempt(s), none produced an input that takes it)",
+   "by": "llm s1",
+   "claimed": null,
+   "answered": 1
+  },
+  "json.h|2082|44|0|F|json_parse_value": {
+   "status": "covered",
+   "class": "",
+   "line": "",
+   "why": "",
+   "seed": "$COMFORT_FUZZ_WORK/arms_param/t15/tractor-json-h_flipper_test/input_first/phase4/seeds/7cf591c7f6252089.bin",
+   "diode": "tried, not reached (15 attempt(s), none produced an input that takes it)",
+   "by": "llm s1",
+   "claimed": null,
+   "answered": 1
+  },
+  "json.h|2087|18|0|F|json_parse_value": {
+   "status": "impossible",
+   "class": "dead",
+   "line": "json.h:1210",
+   "why": "The parse pass can only get out of step with the size pass through a NaN/Infinity number followed by '.digits' (size pass accepts it, json_parse_number stops after NaN), which needs json_parse_flags_allow_inf_and_nan (checked at json.h:1210). With that flag clear both passes stay in step and this default branch only ever sees true/false/null, which match before this condition is evaluated.",
+   "seed": "",
+   "diode": "tried, not reached (15 attempt(s), none produced an input that takes it)",
+   "answered": 1
+  },
+  "json.h|2088|18|0|F|json_parse_value": {
+   "status": "covered",
+   "class": "",
+   "line": "",
+   "why": "",
+   "seed": "$COMFORT_FUZZ_WORK/arms_param/t15/tractor-json-h_flipper_test/input_first/phase4/seeds/ad0567c029cbf358.bin",
+   "diode": "tried, not reached (15 attempt(s), none produced an input that takes it)",
+   "by": "llm s1",
+   "claimed": null,
+   "answered": 1
+  },
+  "json.h|2088|42|0|F|json_parse_value": {
+   "status": "covered",
+   "class": "",
+   "line": "",
+   "why": "",
+   "seed": "$COMFORT_FUZZ_WORK/arms_param/t15/tractor-json-h_flipper_test/input_first/phase4/seeds/78003ecbc8f09e5b.bin",
+   "diode": "tried, not reached (15 attempt(s), none produced an input that takes it)",
+   "by": "llm s1",
+   "claimed": null,
+   "answered": 1
+  },
+  "json.h|2089|18|0|F|json_parse_value": {
+   "status": "covered",
+   "class": "",
+   "line": "",
+   "why": "",
+   "seed": "$COMFORT_FUZZ_WORK/arms_param/t15/tractor-json-h_flipper_test/input_first/phase4/seeds/7cf591c7f6252089.bin",
+   "diode": "tried, not reached (15 attempt(s), none produced an input that takes it)",
+   "by": "llm s1",
+   "claimed": null,
+   "answered": 1
+  },
+  "json.h|2089|44|0|F|json_parse_value": {
+   "status": "covered",
+   "class": "",
+   "line": "",
+   "why": "",
+   "seed": "$COMFORT_FUZZ_WORK/arms_param/t15/tractor-json-h_flipper_test/input_first/phase4/seeds/7cf591c7f6252089.bin",
+   "diode": "tried, not reached (15 attempt(s), none produced an input that takes it)",
+   "by": "llm s1",
+   "claimed": null,
+   "answered": 1
+  },
+  "json.h|2090|18|0|F|json_parse_value": {
+   "status": "covered",
+   "class": "",
+   "line": "",
+   "why": "",
+   "seed": "$COMFORT_FUZZ_WORK/arms_param/t15/tractor-json-h_flipper_test/input_first/phase4/seeds/7cf591c7f6252089.bin",
+   "diode": "tried, not reached (15 attempt(s), none produced an input that takes it)",
+   "by": "llm s1",
+   "claimed": null,
+   "answered": 1
+  },
+  "json.h|2090|44|0|F|json_parse_value": {
+   "status": "covered",
+   "class": "",
+   "line": "",
+   "why": "",
+   "seed": "$COMFORT_FUZZ_WORK/arms_param/t15/tractor-json-h_flipper_test/input_first/phase4/seeds/7cf591c7f6252089.bin",
+   "diode": "tried, not reached (15 attempt(s), none produced an input that takes it)",
+   "by": "llm s1",
+   "claimed": null,
+   "answered": 1
+  },
+  "json.h|2091|18|0|F|json_parse_value": {
+   "status": "covered",
+   "class": "",
+   "line": "",
+   "why": "",
+   "seed": "$COMFORT_FUZZ_WORK/arms_param/t15/tractor-json-h_flipper_test/input_first/phase4/seeds/7cf591c7f6252089.bin",
+   "diode": "tried, not reached (15 attempt(s), none produced an input that takes it)",
+   "by": "llm s1",
+   "claimed": null,
+   "answered": 1
+  },
+  "json.h|2091|44|0|F|json_parse_value": {
+   "status": "covered",
+   "class": "",
+   "line": "",
+   "why": "",
+   "seed": "$COMFORT_FUZZ_WORK/arms_param/t15/tractor-json-h_flipper_test/input_first/phase4/seeds/7cf591c7f6252089.bin",
+   "diode": "tried, not reached (15 attempt(s), none produced an input that takes it)",
+   "by": "llm s1",
+   "claimed": null,
+   "answered": 1
+  },
+  "json.h|2092|18|0|F|json_parse_value": {
+   "status": "covered",
+   "class": "",
+   "line": "",
+   "why": "",
+   "seed": "$COMFORT_FUZZ_WORK/arms_param/t15/tractor-json-h_flipper_test/input_first/phase4/seeds/7cf591c7f6252089.bin",
+   "diode": "tried, not reached (15 attempt(s), none produced an input that takes it)",
+   "by": "llm s1",
+   "claimed": null,
+   "answered": 1
+  },
+  "json.h|2120|7|0|T|json_parse_ex": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "json.h:2120",
+   "why": "src NULL check; the harness always passes a malloc'd buffer.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "json.h|2173|7|0|T|json_parse_ex": {
+   "status": "impossible",
+   "class": "fault_only",
+   "line": "json.h:2170",
+   "why": "Taken only when malloc / the allocator callback fails; fz_alloc always succeeds and sizes are bounded by the input.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "json.h|2175|9|0|F|json_parse_ex": {
+   "status": "impossible",
+   "class": "fault_only",
+   "line": "json.h:2170",
+   "why": "Inside the allocation-failure branch of json.h:2173.",
+   "seed": "",
+   "diode": "not tried: no seed with a coverage profile reaches the branch",
+   "answered": 1
+  },
+  "json.h|2175|9|0|T|json_parse_ex": {
+   "status": "impossible",
+   "class": "fault_only",
+   "line": "json.h:2170",
+   "why": "Inside the allocation-failure branch of json.h:2173.",
+   "seed": "",
+   "diode": "not tried: no seed with a coverage profile reaches the branch",
+   "answered": 1
+  },
+  "json.h|2456|7|0|T|json_extract_value_ex": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "json.h:2456",
+   "why": "value NULL check; the harness only calls with a pool value.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "json.h|2716|9|0|T|json_write_minified_get_object_size": {
+   "status": "impossible",
+   "class": "dead",
+   "line": "json.h:2674",
+   "why": "json_write_get_string_size always returns 0 (json.h:2674).",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "json.h|3011|9|0|T|json_write_minified_array": {
+   "status": "impossible",
+   "class": "dead",
+   "line": "json.h:2738",
+   "why": "json_write_minified_value returns NULL only for an unknown value type (json_write_number/json_write_string never return NULL), and json_write_minified_get_value_size already returns 1 for that type at json.h:2738, so json_write_minified returns at json.h:3105 before the write pass runs.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "json.h|3037|9|0|T|json_write_minified_object": {
+   "status": "impossible",
+   "class": "dead",
+   "line": "json.h:2994",
+   "why": "json_write_string has a single return, 'return data;' at json.h:2994, with data a non-NULL output pointer.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "json.h|3046|9|0|T|json_write_minified_object": {
+   "status": "impossible",
+   "class": "dead",
+   "line": "json.h:2738",
+   "why": "json_write_minified_value returns NULL only for an unknown value type (json_write_number/json_write_string never return NULL), and json_write_minified_get_value_size already returns 1 for that type at json.h:2738, so json_write_minified returns at json.h:3105 before the write pass runs.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "json.h|3061|3|0|T|json_write_minified_value": {
+   "status": "impossible",
+   "class": "dead",
+   "line": "json.h:2738",
+   "why": "json_write_minified_value returns NULL only for an unknown value type (json_write_number/json_write_string never return NULL), and json_write_minified_get_value_size already returns 1 for that type at json.h:2738, so json_write_minified returns at json.h:3105 before the write pass runs.",
+   "seed": "",
+   "diode": "tried, not reached (53 attempt(s), none produced an input that takes it)",
+   "answered": 1
+  },
+  "json.h|3101|7|0|T|json_write_minified": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "json.h:3101",
+   "why": "value NULL check; the harness only calls with a pool value.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "json.h|3114|7|0|T|json_write_minified": {
+   "status": "impossible",
+   "class": "fault_only",
+   "line": "json.h:3112",
+   "why": "Taken only when malloc fails.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "json.h|3121|7|0|T|json_write_minified": {
+   "status": "impossible",
+   "class": "dead",
+   "line": "json.h:2738",
+   "why": "json_write_minified_value returns NULL only for an unknown value type (json_write_number/json_write_string never return NULL), and json_write_minified_get_value_size already returns 1 for that type at json.h:2738, so json_write_minified returns at json.h:3105 before the write pass runs.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "json.h|3207|11|0|T|json_write_pretty_get_object_size": {
+   "status": "impossible",
+   "class": "dead",
+   "line": "json.h:2674",
+   "why": "json_write_get_string_size always returns 0 (json.h:2674).",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "json.h|3305|11|0|T|json_write_pretty_array": {
+   "status": "impossible",
+   "class": "dead",
+   "line": "json.h:3239",
+   "why": "json_write_pretty_value returns NULL only for an unknown value type; json_write_pretty_get_value_size already returns 1 for that type at json.h:3239, so json_write_pretty returns at json.h:3466 before the write pass runs.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "json.h|3361|11|0|T|json_write_pretty_object": {
+   "status": "impossible",
+   "class": "dead",
+   "line": "json.h:2994",
+   "why": "json_write_string has a single return, 'return data;' at json.h:2994, with data a non-NULL output pointer.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "json.h|3374|11|0|T|json_write_pretty_object": {
+   "status": "impossible",
+   "class": "dead",
+   "line": "json.h:3239",
+   "why": "json_write_pretty_value returns NULL only for an unknown value type; json_write_pretty_get_value_size already returns 1 for that type at json.h:3239, so json_write_pretty returns at json.h:3466 before the write pass runs.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "json.h|3403|3|0|T|json_write_pretty_value": {
+   "status": "impossible",
+   "class": "dead",
+   "line": "json.h:3239",
+   "why": "json_write_pretty_value returns NULL only for an unknown value type; json_write_pretty_get_value_size already returns 1 for that type at json.h:3239, so json_write_pretty returns at json.h:3466 before the write pass runs.",
+   "seed": "",
+   "diode": "tried, not reached (35 attempt(s), none produced an input that takes it)",
+   "answered": 1
+  },
+  "json.h|3446|7|0|T|json_write_pretty": {
+   "status": "impossible",
+   "class": "null_check",
+   "line": "json.h:3446",
+   "why": "value NULL check; the harness only calls with a pool value.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "json.h|3476|7|0|T|json_write_pretty": {
+   "status": "impossible",
+   "class": "fault_only",
+   "line": "json.h:3474",
+   "why": "Taken only when malloc fails.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  },
+  "json.h|3483|7|0|T|json_write_pretty": {
+   "status": "impossible",
+   "class": "dead",
+   "line": "json.h:3239",
+   "why": "json_write_pretty_value returns NULL only for an unknown value type; json_write_pretty_get_value_size already returns 1 for that type at json.h:3239, so json_write_pretty returns at json.h:3466 before the write pass runs.",
+   "seed": "",
+   "diode": "not tried: a traced seed reaches the branch, its condition is not input-dependent there",
+   "answered": 1
+  }
+ }
+}

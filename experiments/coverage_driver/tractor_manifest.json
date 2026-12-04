@@ -1,0 +1,39 @@
+{
+  "pins": {
+    "benchmark_apps": "bfcd7e6ea2e1b9f508ee397b6143aeb632d387be"
+  },
+  "defaults": {
+    "seed_dir": "corpus",
+    "min_tainted_seed_ratio": 0.1,
+    "afl": {
+      "round_secs": 600,
+      "max_rounds": 3,
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    "diode": {
+      "max_prefix": 2000,
+      "max_attempts": 400,
+      "solver_timeout": 5000,
+      "max_rounds": 3,
+      "second_pass_min_round3_solved": 5
+    },
+    "ad": {
+      "max_cycles": 3,
+      "stop_pp": 2.0,
+      "stop_directions": 10
+    },
+    "ingest_timeout": 21600,
+    "toolchain": {
+      "cflags": "-mllvm -dfsan-store-implicit -mllvm -dfsan-arg-implicit -mllvm -dfsan-phi-implicit",
+      "retarget": true,
+      "round_attempts": 160,
+      "attempt_timeout": 120,
+      "parse_args": "-fp -resilient"
+    }
+  },
+  "apps": {}
+}

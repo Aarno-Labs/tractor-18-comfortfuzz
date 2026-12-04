@@ -1,0 +1,247 @@
+{
+ "variant": "s1",
+ "app": "tractor-libcsv_flipper_test",
+ "profdata": "$COMFORT_FUZZ_WORK/arms_param/s1/tractor-libcsv_flipper_test/afl_s1/replay/merged.profdata",
+ "binary": "$COMFORT_FUZZ_WORK/param/s1/apps/tractor-libcsv_flipper_test/default/install/bin/tractor-libcsv_flipper_test",
+ "corpus": 7709,
+ "covered": 265,
+ "total": 354,
+ "covered_union": 257,
+ "files": [
+  "libcsv.c"
+ ],
+ "afl_measure": {
+  "branch_covered": 265,
+  "branch_count": 354
+ },
+ "from_variant_total": null,
+ "api": {
+  "functions_called": 22,
+  "functions": 22,
+  "params_varied": 32,
+  "params": 51,
+  "fields_varied": 14,
+  "fields": 16,
+  "single_valued": [
+   "csv_fini.cb1",
+   "csv_fini.cb2",
+   "csv_fini.data",
+   "csv_fwrite.fp",
+   "csv_fwrite.src",
+   "csv_fwrite2.fp",
+   "csv_fwrite2.src",
+   "csv_parse.cb1",
+   "csv_parse.cb2",
+   "csv_parse.data",
+   "csv_parse.s",
+   "csv_parser.free_func",
+   "csv_parser.realloc_func",
+   "csv_set_free_func.arg1",
+   "csv_set_realloc_func.arg1",
+   "csv_set_space_func.f",
+   "csv_set_term_func.f",
+   "csv_write.dest",
+   "csv_write.src",
+   "csv_write2.dest",
+   "csv_write2.src"
+  ]
+ },
+ "by_function": [
+  {
+   "function": "csv_parse",
+   "covered": 157,
+   "total": 200
+  },
+  {
+   "function": "csv_error",
+   "covered": 3,
+   "total": 8
+  },
+  {
+   "function": "csv_fini",
+   "covered": 31,
+   "total": 36
+  },
+  {
+   "function": "csv_get_delim",
+   "covered": 3,
+   "total": 8
+  },
+  {
+   "function": "csv_get_quote",
+   "covered": 3,
+   "total": 8
+  },
+  {
+   "function": "csv_write2",
+   "covered": 17,
+   "total": 22
+  },
+  {
+   "function": "csv_fwrite2",
+   "covered": 13,
+   "total": 16
+  },
+  {
+   "function": "csv_increase_buffer",
+   "covered": 9,
+   "total": 12
+  },
+  {
+   "function": "csv_free",
+   "covered": 4,
+   "total": 6
+  },
+  {
+   "function": "csv_set_free_func",
+   "covered": 2,
+   "total": 4
+  },
+  {
+   "function": "csv_set_realloc_func",
+   "covered": 2,
+   "total": 4
+  },
+  {
+   "function": "csv_get_buffer_size",
+   "covered": 1,
+   "total": 2
+  },
+  {
+   "function": "csv_get_opts",
+   "covered": 1,
+   "total": 2
+  },
+  {
+   "function": "csv_init",
+   "covered": 1,
+   "total": 2
+  },
+  {
+   "function": "csv_set_blk_size",
+   "covered": 1,
+   "total": 2
+  },
+  {
+   "function": "csv_set_delim",
+   "covered": 1,
+   "total": 2
+  },
+  {
+   "function": "csv_set_opts",
+   "covered": 1,
+   "total": 2
+  },
+  {
+   "function": "csv_set_quote",
+   "covered": 1,
+   "total": 2
+  },
+  {
+   "function": "csv_set_space_func",
+   "covered": 1,
+   "total": 2
+  },
+  {
+   "function": "csv_set_term_func",
+   "covered": 1,
+   "total": 2
+  },
+  {
+   "function": "csv_strerror",
+   "covered": 4,
+   "total": 4
+  }
+ ],
+ "missed": [
+  "libcsv.c|51|8|1|F|csv_parse",
+  "libcsv.c|51|8|2|F|csv_parse",
+  "libcsv.c|51|8|3|F|csv_parse",
+  "libcsv.c|51|8|4|F|csv_parse",
+  "libcsv.c|51|8|5|T|csv_parse",
+  "libcsv.c|51|8|6|T|csv_parse",
+  "libcsv.c|55|8|0|F|csv_fini",
+  "libcsv.c|55|8|1|F|csv_parse",
+  "libcsv.c|55|8|2|F|csv_parse",
+  "libcsv.c|55|8|3|F|csv_parse",
+  "libcsv.c|55|8|4|F|csv_parse",
+  "libcsv.c|55|8|5|F|csv_parse",
+  "libcsv.c|55|8|6|F|csv_parse",
+  "libcsv.c|55|51|1|F|csv_parse",
+  "libcsv.c|55|51|2|F|csv_parse",
+  "libcsv.c|55|51|3|F|csv_parse",
+  "libcsv.c|55|51|4|F|csv_parse",
+  "libcsv.c|55|51|5|T|csv_parse",
+  "libcsv.c|55|51|6|T|csv_parse",
+  "libcsv.c|55|62|1|F|csv_parse",
+  "libcsv.c|55|62|2|F|csv_parse",
+  "libcsv.c|55|62|3|T|csv_parse",
+  "libcsv.c|55|62|4|T|csv_parse",
+  "libcsv.c|55|62|5|F|csv_parse",
+  "libcsv.c|55|62|5|T|csv_parse",
+  "libcsv.c|55|62|6|F|csv_parse",
+  "libcsv.c|55|62|6|T|csv_parse",
+  "libcsv.c|57|13|0|F|csv_fini",
+  "libcsv.c|57|13|1|F|csv_parse",
+  "libcsv.c|57|13|2|F|csv_parse",
+  "libcsv.c|57|13|3|F|csv_parse",
+  "libcsv.c|57|13|4|F|csv_parse",
+  "libcsv.c|57|13|5|F|csv_parse",
+  "libcsv.c|57|13|6|F|csv_parse",
+  "libcsv.c|65|9|0|F|csv_fini",
+  "libcsv.c|65|9|1|F|csv_parse",
+  "libcsv.c|65|9|2|F|csv_parse",
+  "libcsv.c|65|9|3|F|csv_parse",
+  "libcsv.c|65|9|4|F|csv_parse",
+  "libcsv.c|82|3|0|T|csv_error",
+  "libcsv.c|82|3|1|F|csv_error",
+  "libcsv.c|82|3|1|T|csv_error",
+  "libcsv.c|82|3|2|F|csv_error",
+  "libcsv.c|82|3|3|F|csv_error",
+  "libcsv.c|102|7|0|T|csv_get_opts",
+  "libcsv.c|112|7|0|T|csv_set_opts",
+  "libcsv.c|123|7|0|T|csv_init",
+  "libcsv.c|150|7|0|T|csv_free",
+  "libcsv.c|153|23|0|F|csv_free",
+  "libcsv.c|165|7|0|T|csv_fini",
+  "libcsv.c|180|11|0|T|csv_fini",
+  "libcsv.c|209|7|0|F|csv_set_delim",
+  "libcsv.c|216|7|0|F|csv_set_quote",
+  "libcsv.c|222|3|0|T|csv_get_delim",
+  "libcsv.c|222|3|1|F|csv_get_delim",
+  "libcsv.c|222|3|1|T|csv_get_delim",
+  "libcsv.c|222|3|2|F|csv_get_delim",
+  "libcsv.c|222|3|3|F|csv_get_delim",
+  "libcsv.c|231|3|0|T|csv_get_quote",
+  "libcsv.c|231|3|1|F|csv_get_quote",
+  "libcsv.c|231|3|1|T|csv_get_quote",
+  "libcsv.c|231|3|2|F|csv_get_quote",
+  "libcsv.c|231|3|3|F|csv_get_quote",
+  "libcsv.c|241|7|0|F|csv_set_space_func",
+  "libcsv.c|248|7|0|F|csv_set_term_func",
+  "libcsv.c|255|7|0|F|csv_set_realloc_func",
+  "libcsv.c|255|12|0|F|csv_set_realloc_func",
+  "libcsv.c|262|7|0|F|csv_set_free_func",
+  "libcsv.c|262|12|0|F|csv_set_free_func",
+  "libcsv.c|269|7|0|F|csv_set_blk_size",
+  "libcsv.c|276|7|0|F|csv_get_buffer_size",
+  "libcsv.c|284|7|0|T|csv_increase_buffer",
+  "libcsv.c|285|7|0|T|csv_increase_buffer",
+  "libcsv.c|306|9|0|T|csv_increase_buffer",
+  "libcsv.c|321|3|0|T|csv_parse",
+  "libcsv.c|321|3|1|F|csv_parse",
+  "libcsv.c|321|3|1|T|csv_parse",
+  "libcsv.c|321|3|2|F|csv_parse",
+  "libcsv.c|321|3|3|F|csv_parse",
+  "libcsv.c|323|7|0|T|csv_parse",
+  "libcsv.c|461|6|0|T|csv_parse",
+  "libcsv.c|488|7|0|T|csv_write2",
+  "libcsv.c|491|7|0|T|csv_write2",
+  "libcsv.c|502|11|0|F|csv_write2",
+  "libcsv.c|506|9|0|F|csv_write2",
+  "libcsv.c|513|7|0|F|csv_write2",
+  "libcsv.c|523|7|0|T|csv_fwrite2",
+  "libcsv.c|523|21|0|T|csv_fwrite2",
+  "libcsv.c|526|7|0|T|csv_fwrite2"
+ ]
+}

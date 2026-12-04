@@ -1,0 +1,37 @@
+#!/bin/sh
+#
+# The image's one command.  Each line of `brcov help` names the script it runs.
+#
+set -eu
+PY="${COMFORT_FUZZ_VENV}/bin/python"
+IF="${COMFORT_FUZZ_HOME}/onboarding/input_first"
+cmd="${1:-help}"; [ $# -gt 0 ] && shift
+case "${cmd}" in
+    init|onboard|replay|report) exec "${PY}" "${IF}/appdir.py" "${cmd}" "$@" ;;
+    login)   [ -t 0 ] || { echo "brcov: login needs a terminal; run it with docker run -it, or make login" >&2; exit 2; }
+             claude auth login "$@"
+             echo "brcov: the sign-in is kept in ${HOME}/.claude, on the /work volume" ;;
+    logout)  exec claude auth logout "$@" ;;
+    version) echo "image ${IMAGE_VERSION}"; clang --version | head -1; afl-fuzz -h 2>&1 | head -1
+             claude --version 2>/dev/null || echo "claude: not found"
+             cd "${COMFORT_FUZZ_HOME}/variant" && "${PY}" -c \
+                 'import llm_limit as l; print("model credentials:", l.auth_mode() or "none")' ;;
+    help|-h|--help) cat <<'TXT'
+brcov init DIR [--src LIB] --header H [--source F ...]   make a library directory   (appdir.py)
+brcov onboard DIR [options]      run the pipeline; the model writes the harness      (onboard.py)
+brcov replay DIR [options]       the same with the harness saved in DIR/harness and DIR/corpus
+brcov replay libcsv | json-h     copy that example here and replay it
+brcov report DIR [run]           print a run's account
+brcov login                      sign in for the model steps, once per volume
+brcov logout                     remove that sign-in
+brcov version                    versions in this image, and the model credentials found
+
+A library is one directory: app.toml, src/, harness/, corpus/, results/, and
+.brcov/ for everything generated.  Nothing outside it is written.
+The guide is /opt/tractor/comfortfuzz/README.md.
+The model steps need your own credentials: `brcov login` once (needs docker run -it),
+or ANTHROPIC_API_KEY in the environment (docker run -e ANTHROPIC_API_KEY).
+TXT
+        ;;
+    *) echo "brcov: unknown command '${cmd}'; try: brcov help" >&2; exit 2 ;;
+esac

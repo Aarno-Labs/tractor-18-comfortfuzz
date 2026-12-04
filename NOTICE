@@ -1,0 +1,19 @@
+The coverage pipeline in this repository is released under the MIT License
+(see LICENSE), copyright Aarno Labs LLC.
+
+The image built from image/Dockerfile contains:
+
+- LLVM, Clang and compiler-rt 19.1.2 with Aarno Labs changes to the
+  DataFlowSanitizer pass and runtime, and the dfsan_parse tool: Apache
+  License 2.0 with LLVM exceptions.  https://llvm.org/LICENSE.txt
+- Z3 4.8.5 (solver library and Python bindings): MIT License.
+  https://github.com/Z3Prover/z3/blob/master/LICENSE.txt
+- AFL++: Apache License 2.0.  https://github.com/AFLplusplus/AFLplusplus
+- Python packages named in reqs-image.txt, each under its own license as
+  published on PyPI.
+- Claude Code, the Anthropic command-line tool, installed from npm under
+  Anthropic's terms; it is not covered by the MIT License above.
+- The sample libraries of the benchmark-apps repository: json.h (Unlicense)
+  and libcsv (GNU LGPL 2.1); see that repository's NOTICE.
+- The Ubuntu 24.04 base image and packages: see /usr/share/doc/*/copyright
+  in the image.
