@@ -21,7 +21,7 @@ brcov init DIR [--src LIB] --header H [--source F ...]   make a library director
 brcov onboard DIR [options]      run the pipeline; the model writes the harness      (onboard.py)
 brcov replay DIR [options]       the same with the harness saved in DIR/harness and DIR/corpus
 brcov replay libcsv | json-h     copy that example here and replay it
-brcov report DIR [run]           print a run's account
+brcov report DIR [run]           print a run's account, of its last round
 brcov login                      sign in for the model steps, once per volume
 brcov logout                     remove that sign-in
 brcov version                    versions in this image, and the model credentials found

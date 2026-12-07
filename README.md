@@ -61,6 +61,9 @@ the first and a staging step after it:
 - DIODE, a solver driven by DataFlowSanitizer traces, and then the model
   work on the remaining directions
 
+Where the account then shows that the harness itself keeps a direction
+from being taken, [further rounds](#further-rounds) extend the harness.
+
 The library is built in the container, but its source, build and analysis
 files are stored in its own directory on the host under `work/`.
 The entire `work/` directory is mounted in the container as `/work`.
@@ -229,6 +232,7 @@ strings and which are outputs. `examples/json-h/app.toml` shows the form.
 | `phase2` | Instrumented build, then AFL++ until it stops finding new directions. | no |
 | `phase3` | The readout: branch directions covered, of the library alone, as `llvm-cov` counts them. | no |
 | `phase4` | DIODE, a solver driven by DataFlowSanitizer traces, tries the directions left; then the model settles the rest, writing an input for a direction or the reason none exists; then the account. | optional |
+| `gaps` | [Further rounds](#further-rounds) while the account has `api_gap` rows. | yes |
 
 A step that fails stops the run and says how to continue, for example
 `--from phase2`. `--to STEP` stops early. `--name RUN` keeps several runs of
@@ -242,6 +246,29 @@ Once a library has a harness, `brcov onboard` refuses to write another:
 
 `--quick` checks that every step runs, in a few minutes: one 30-second AFL++
 round on 2 instances and no model in phase 4. Its readout is not a result.
+
+#### Further rounds
+
+An `api_gap` row is a direction that needs a call the harness does not
+make. While the account has such rows, the `gaps` step runs another round:
+
+1. The model adds an entry to the harness for each missing call. An entry
+   is a function the program runs when it is started as
+   `harness FILE NAME`; started with one argument, the harness behaves as
+   before.
+2. Every input found so far is replayed on the new harness. If a direction
+   that was covered is no longer covered, the round is dropped and the
+   account before it stands.
+3. If the account had ten or more `api_gap` rows, AFL++ fuzzes each new
+   entry for ten minutes.
+4. The model settles the rows that were open, and the account is written
+   again.
+
+A round is a run of its own, named `RUN_g1`, `RUN_g2` and so on. The
+rounds stop when the account has no `api_gap` row, when a round changes
+nothing, or after `--gap-rounds N` rounds (default 2; 0 turns them off).
+DIODE runs in the first pass only. The rounds need model access and are
+skipped without it, and with `--quick`.
 
 `onboard` refuses to start with less than 30 GB free on the disk holding
 the library directory (`--min-free-gb`). The sample runs kept between 10 MB
@@ -265,8 +292,10 @@ for each one left, its status and the reason.
 `impossible` is the model's claim, not a proof; treat those rows as claims
 to review.
 
-When a run finishes phase 4, its outputs are copied into the library
-directory. A run stopped earlier with `--to` leaves `results/` as it was.
+When a run finishes, its outputs are copied into the library directory:
+the account and the harness of the last round, and the inputs of every
+round. A run stopped before phase 4 with `--to` leaves `results/` as it
+was.
 
 | Path | What it is |
 |---|---|
@@ -275,7 +304,10 @@ directory. A run stopped earlier with `--to` leaves `results/` as it was.
 | `mylib/results/report.txt` | The account, as printed |
 | `mylib/results/phase3.json` | The readout |
 | `mylib/results/phase4.json` | The account, per direction |
-| `mylib/results/seeds/` | The inputs found in phase 4 |
+| `mylib/results/seeds/` | The inputs found in phase 4 and in the further rounds. One named `X.call-NAME` is run as `harness X.call-NAME NAME`. |
+
+`brcov replay` leaves `harness/` as it was. If its further rounds extended
+the harness, the extended one is `results/harness.c`.
 
     brcov report mylib          # print the account again
     brcov report mylib RUN      # for a run started with --name RUN
@@ -293,8 +325,9 @@ The samples come with the harness the model wrote for them, so they run
 without model access. `brcov replay` does everything after phase 1: it
 builds the saved harness, fuzzes it with AFL++, reads out the coverage, runs
 the DIODE stage, has the model settle the directions left, and prints the
-account. The model step runs only if you have set up model access; without
-it those directions stay `unresolved`.
+account. With model access it then runs the
+[further rounds](#further-rounds). The model steps run only if you have set
+up model access; without it those directions stay `unresolved`.
 
     make smoke                 # on the host: libcsv through the readout, about 20 minutes
     brcov replay libcsv        # in the container: the whole replay
@@ -316,10 +349,11 @@ is random, so your count can differ by a few: json-h replays have given
 
 ## Model access and spend limits
 
-Two steps call a language model through the Claude Code command-line tool,
-which is installed in the image: phase 1 writes the harness, and the last
-part of phase 4 settles the directions that AFL++ and DIODE left. Everything
-else runs without a model.
+Three steps call a language model through the Claude Code command-line
+tool, which is installed in the image: phase 1 writes the harness, the last
+part of phase 4 settles the directions that AFL++ and DIODE left, and each
+further round extends the harness and settles the rows it opened.
+Everything else runs without a model.
 
 | | Sign-in | API key |
 |---|---|---|
@@ -348,7 +382,8 @@ written to disk by the pipeline. Do not put it in a Dockerfile, an image
 layer or a file under the work directory.
 
 With neither, phase 1 stops at once with a message saying so, and the model
-part of phase 4 is skipped; the report is still written.
+part of phase 4 and the further rounds are skipped; the report is still
+written.
 
 ### Spend limits
 
@@ -361,11 +396,13 @@ a reached limit.
 |---|---|---|
 | One model call in phase 1 | 10 USD | `--max-usd-per-round` |
 | One model call in the last pass | 8 USD | `--max-usd-per-session` |
+| The harness edit of one further round | 5 USD | fixed |
 | One library, under one run name | 40 USD | `LLM_APP_BUDGET_USD` (0 turns it off) |
 | The whole ledger | 150 USD | `LLM_BUDGET_USD` (0 turns it off) |
 
 Run names that differ only in a trailing number (`run`, `run2`) count as
-one. A run started with another `--name` has its own 40 USD, so only the
+one. The further rounds of a run (`run_g1`, `run_g2`) count as one more,
+with 40 USD of their own. A run started with another `--name` has its own 40 USD, so only the
 whole-ledger limit bounds a library across run names.
 
 The `LLM_*` variables here and below are read inside the container.
@@ -402,7 +439,7 @@ eight hours).
 | `brcov onboard DIR` | Run the pipeline; the model writes the harness |
 | `brcov replay DIR` | Run the pipeline again with the harness saved in `DIR/harness` and `DIR/corpus` |
 | `brcov replay libcsv`, `brcov replay json-h` | Copy that sample here and replay it |
-| `brcov report DIR [RUN]` | Print a run's account |
+| `brcov report DIR [RUN]` | Print a run's account, of its last round |
 | `brcov login`, `brcov logout` | Make or remove the sign-in for the model steps |
 | `brcov version` | Versions in the image, and the model credentials found |
 

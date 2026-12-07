@@ -507,10 +507,16 @@ def diode_import():
 # ---------------------------------------------------------------- report
 def report():
     acc = account(); R = acc['rows']; c = collections.Counter(r['status'] + (':' + r['class'] if r['status'] == 'impossible' else '') for r in R.values())
-    cov = acc['covered_phase3'] + c['covered']
-    print(f"{V} {short}: {cov}/{acc['total']} covered ({acc['covered_phase3']} after AFL++, +{c['covered']} in phase 4); "
+    cov = acc['covered_phase3'] + c['covered']; cost = 0; x, v, chain = acc, V, []
+    while x:   # a gap round carries the account of an earlier run: the cost is that of the whole chain, harness edits included
+        cost += sum(s.get('cost_usd') or 0 for s in x['sessions']) + ((jload(f'{AP}/{v}/{FULL}/input_first/amend.json') or {}).get('cost_usd') or 0)
+        v = x.get('carried_from'); x = jload(f'{AP}/{v}/{FULL}/input_first/phase4.json') if v else None
+        if x: chain.append((v, x['covered_phase3'] + sum(r['status'] == 'covered' for r in x['rows'].values())))
+    how = (f"{acc['covered_phase3']} after the replay on the new harness, +{c['covered']} in the LLM pass; " + ', '.join(f'{n} in {w}' for w, n in chain)) if chain \
+        else f"{acc['covered_phase3']} after AFL++, +{c['covered']} in phase 4"
+    print(f"{V} {short}: {cov}/{acc['total']} covered ({how}); "
           f"{sum(r['status'] == 'impossible' for r in R.values())} impossible, {c['crash']} crash, {c['special']} special, {c['api_gap']} api_gap, {c['unresolved']} unresolved; "
-          f"model ${sum(s.get('cost_usd') or 0 for s in acc['sessions']):.2f}")
+          f"model ${cost:.2f}" + (f' over {len(chain) + 1} rounds' if chain else ''))
     for k, n in sorted(c.items()): print(f'  {k:28s} {n}')
     dc = collections.Counter((r['diode'] or 'no DIODE run').split(':')[0].split(' (')[0] for r in R.values() if r['status'] != 'covered' or r.get('by') == 'diode')
     for k, n in sorted(dc.items()): print(f'  DIODE {k:40s} {n}')

@@ -13,7 +13,7 @@ A library is one directory, and every command takes it:
   init DIR [--src LIB] --header H [--source F ...]   make DIR from a library
   onboard DIR [onboard.py options]   run the pipeline; the model writes the harness
   replay DIR [onboard.py options]    the same with the harness saved in harness/ and corpus/
-  report DIR [RUN]                   print a run's account
+  report DIR [RUN]                   print a run's account, of its last round
 
 Nothing outside DIR is written.  `replay NAME` copies the example NAME into
 the current directory first when no such directory exists.
@@ -22,7 +22,7 @@ import argparse, json, os, re, shlex, shutil, subprocess, sys, tomllib
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 EXAMPLES = os.path.join(ROOT, 'examples')
-STEPS = ('setup', 'phase1', 'stage', 'phase2', 'phase3', 'phase4')
+STEPS = ('setup', 'phase1', 'stage', 'phase2', 'phase3', 'phase4', 'gaps')
 APP_TOML = """# What the pipeline builds.  Paths are relative to src/.
 name = %(name)s
 # Public headers; "h:LO-HI" limits the public declarations to those lines.
@@ -222,21 +222,28 @@ def generate(d, gen, scripts, cfg):
 
 
 def export(d, gen, short, run, harness):
-    """Copy what a finished run produced into the library directory."""
-    IF = '%s/runs/arms_param/%s/%s/input_first' % (gen, run, full_name(short))
-    if not os.path.exists(IF + '/phase4.json'): return False
+    """Copy what a finished run produced into the library directory; -> the harness a further round extended, if kept in results/."""
+    def ifdir(r): return '%s/runs/arms_param/%s/%s/input_first' % (gen, r, full_name(short))
+    if not os.path.exists(ifdir(run) + '/phase4.json'): return None
+    try: book = json.load(open(ifdir(run) + '/rounds.json'))
+    except (OSError, ValueError): book = {}
+    last = book.get('last') or run; IF = ifdir(last)
+    seeds = [ifdir(run)] + [ifdir(r['run']) for r in book.get('rounds', []) if not r.get('failed')]
     if harness:
         os.makedirs(d + '/harness', exist_ok=True)
         for f in ('harness.c', 'CONSTANTS', 'NOTES.md'):
             if os.path.exists('%s/sandbox/%s' % (IF, f)): shutil.copy('%s/sandbox/%s' % (IF, f), d + '/harness')
         shutil.rmtree(d + '/corpus', ignore_errors=True); shutil.copytree(IF + '/sandbox/tests', d + '/corpus')
     shutil.rmtree(d + '/results', ignore_errors=True); os.makedirs(d + '/results')
-    if os.path.isdir(IF + '/phase4/seeds'): shutil.copytree(IF + '/phase4/seeds', d + '/results/seeds')
-    texts = {'report.txt': subprocess.run([sys.executable, HERE + '/phase4.py', short, run, 'report'], capture_output=True, text=True).stdout}
+    for s in seeds:
+        if os.path.isdir(s + '/phase4/seeds'): shutil.copytree(s + '/phase4/seeds', d + '/results/seeds', dirs_exist_ok=True)
+    extended = '' if harness or last == run else 'results/harness.c'
+    if extended: shutil.copy(IF + '/sandbox/harness.c', d + '/results/harness.c')
+    texts = {'report.txt': subprocess.run([sys.executable, HERE + '/phase4.py', short, last, 'report'], capture_output=True, text=True).stdout}
     for f in ('phase3.json', 'phase4.json'): texts[f] = open('%s/%s' % (IF, f)).read()
     for f, text in texts.items():
         open('%s/results/%s' % (d, f), 'w').write(text.replace(os.path.realpath(d) + '/', '').replace(d + '/', ''))
-    return True
+    return extended
 
 
 def cmd_init(argv):
@@ -278,7 +285,7 @@ def cmd_run(cmd, argv):
     ap = argparse.ArgumentParser(prog='brcov ' + cmd, add_help=False)
     ap.add_argument('dir'); ap.add_argument('--name', default='run')
     ap.add_argument('--from', dest='first', choices=STEPS, default='setup')
-    ap.add_argument('--to', dest='last', choices=STEPS, default='phase4')
+    ap.add_argument('--to', dest='last', choices=STEPS, default='gaps')
     ap.add_argument('--force', action='store_true')
     if not argv or argv[0] in ('-h', '--help'): sys.exit(subprocess.run([sys.executable, HERE + '/onboard.py', '--help']).returncode)
     a, rest = ap.parse_known_args(argv)
@@ -297,14 +304,16 @@ def cmd_run(cmd, argv):
     from util import launch
     rc = launch.run(run, cwd=os.getcwd()).rc
     if rc: sys.exit(rc)
-    if a.last == 'phase4' and export(d, gen, short, a.name, harness=cmd == 'onboard'):
+    kept = export(d, gen, short, a.name, harness=cmd == 'onboard') if a.last in ('phase4', 'gaps') else None
+    if kept is not None:
         print('results in %s/results%s' % (a.dir, ', harness in %s/harness and %s/corpus' % (a.dir, a.dir) if cmd == 'onboard' else ''))
+        if kept: print('the harness as the further rounds extended it is %s/%s; %s/harness is as it was' % (a.dir, kept, a.dir))
 
 
 def cmd_report(argv):
     if not 1 <= len(argv) <= 2: sys.exit('usage: brcov report DIR [RUN]')
     d, gen, scripts = enter(argv[0]); cfg = load(d)
-    sys.exit(subprocess.run([sys.executable, HERE + '/phase4.py', cfg['name'], argv[1] if len(argv) > 1 else 'run', 'report']).returncode)
+    sys.exit(subprocess.run([sys.executable, HERE + '/onboard.py', cfg['name'], '--name', argv[1] if len(argv) > 1 else 'run', '--report']).returncode)
 
 
 if __name__ == '__main__':
