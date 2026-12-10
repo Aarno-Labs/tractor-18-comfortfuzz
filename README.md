@@ -33,9 +33,9 @@ This file is the whole guide:
 Get the repository and the image, and check that the image runs on your
 machine (no model access needed):
 
-    git clone https://github.com/elahtinen/aarno-tractor-comfortfuzz
-    cd aarno-tractor-comfortfuzz
-    docker pull ghcr.io/elahtinen/aarno-tractor-coverage:19
+    git clone https://github.com/Aarno-Labs/tractor-18-comfortfuzz
+    cd tractor-18-comfortfuzz
+    docker pull ghcr.io/aarno-labs/aarno-tractor-coverage:19
     make smoke-quick
 
 It replays a sample library, libcsv, in a few minutes. Near the end it
@@ -318,7 +318,7 @@ json-h and libcsv ship in the image and in this repository under
 `examples/`, as library directories: untouched upstream source in `src/`,
 the harness and tests the model wrote, and the final results. The companion
 repository
-[aarno-tractor-benchmark-apps](https://github.com/elahtinen/aarno-tractor-benchmark-apps)
+[tractor-18-benchmark-apps](https://github.com/Aarno-Labs/tractor-18-benchmark-apps)
 has the record of runs on sixteen libraries, in `results/sixteen-apps.md`.
 
 The samples come with the harness the model wrote for them, so they run
@@ -365,7 +365,7 @@ Everything else runs without a model.
 About the sign-in:
 
 - `make login` needs a terminal. Without the Makefile it is
-  `mkdir -p work && docker run --rm -it -v $PWD/work:/work ghcr.io/elahtinen/aarno-tractor-coverage:19 brcov login`.
+  `mkdir -p work && docker run --rm -it -v $PWD/work:/work ghcr.io/aarno-labs/aarno-tractor-coverage:19 brcov login`.
 - A new work directory needs a new sign-in. `brcov logout` removes it.
 - The reported cost is an estimate, so the spend limits below bound usage
   only approximately.
@@ -454,7 +454,7 @@ eight hours).
         --security-opt seccomp=$PWD/seccomp.json \
         -e ANTHROPIC_API_KEY \
         -v $PWD/work:/work \
-        ghcr.io/elahtinen/aarno-tractor-coverage:19 bash
+        ghcr.io/aarno-labs/aarno-tractor-coverage:19 bash
 
 Any directory of yours can be the work directory: `make shell WORK=~/fuzz`,
 or `-v ~/fuzz:/work`.
@@ -499,7 +499,7 @@ and version. The first build compiles LLVM: about 10 minutes on 32
 cores, and allow 30 GB of disk and 6 GB of memory per parallel link
 (`make image LINK_JOBS=2` on a small machine). The toolchain (LLVM 19.1.2
 with a DataFlowSanitizer logging pass and the `dfsan_parse` tool) is in
-[aarno-tractor-diode](https://github.com/elahtinen/aarno-tractor-diode).
+[tractor-18-diode](https://github.com/Aarno-Labs/tractor-18-diode).
 
 ## Limits
 
